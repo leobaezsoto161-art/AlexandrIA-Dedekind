@@ -1,0 +1,5 @@
+[anonymous]:thmDecl FractionalIdeal.eq_one_div_of_mul_eq_one_right: lean4lean took 9154
+[anonymous]:thmDecl IntermediateField.algHomAdjoinIntegralEquiv_symm_apply_gen: lean4lean took 167117
+[anonymous]:thmDecl _private.Dedekind.PaperI_Lemma51Invariance.0.FinalProof.Lemma51Invariance.raised_coprime: lean4lean took 1021
+[anonymous]:thmDecl _private.CitadelTransfer.Levelwise.0.FinalProof.KuralLevelwise.gamma_from_difference: lean4lean took 1390
+checked 89601 declarations

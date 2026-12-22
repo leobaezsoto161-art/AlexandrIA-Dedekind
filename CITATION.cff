@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use this formalization, please cite the accompanying manuscript and credit the third-party contributors."
+title: "Modular Units and Rademacher Weights: A Formally Verified Proof of Kural's and Girstmair's Conjectures"
+authors:
+  - family-names: Soto
+    given-names: Marlon
+version: "4"
+license: Apache-2.0
+type: software

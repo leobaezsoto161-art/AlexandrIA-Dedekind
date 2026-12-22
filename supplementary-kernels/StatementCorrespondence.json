@@ -1,0 +1,573 @@
+{
+  "status": "AI-assisted statement correspondence accepted with recorded scope; not human peer review",
+  "source_evidence_sha256": "f6e9d14ffa6820bb50053b2596be68feef294daeb8d50405ca19eda3bff630fc",
+  "release_source_sha256": "2545edf1627ebb5d74c281ca77a5438e988da32491c1f9475730693c370fd869",
+  "scope_notes": [
+    "F1: formal routes for 5.4 and 5.6 are distinct proofs but both rest on bounded denominators (1.9(i) is proved via 1.10 + 1.11)",
+    "F2: several formal statements are stronger than the manuscript",
+    "F3: X0(N) and modular units modelled analytically; no compact Riemann surface constructed",
+    "F4: trust base = pinned Mathlib + TauCeti + three standard axioms"
+  ],
+  "congruence_clarification": "For integer k, coercion targets are ZMod 3, ZMod 4 and ZMod 8, respectively. For q >= 2 and gcd(k,q)=1: 3 not dividing q implies k=0 mod 3; odd q implies k=q-1 mod 4; odd square q implies k=0 mod 8. This is a source-based clarification, not a newly printed receipt.",
+  "rows": [
+    {
+      "result": "1.1",
+      "title": "1.1. Universal auxiliary coverage",
+      "review_classification": "EXACT",
+      "declarations": [
+        {
+          "name": "FinalProof.Citadel73.paperI_theorem_1_1_exact",
+          "signature": "FinalProof.Citadel73.paperI_theorem_1_1_exact : ∀ (q : ℕ), LE.le.{0} 2 q → Eq.{1} (FinalProof.Citadel73.classicalLambda q) (FinalProof.Citadel.Gamma q) ∧ ∀ (k : ℤ), IsCoprime.{0} k ↑q → (FinalProof.Citadel73.ClassicalRepresents q k ↔ (Ne.{1} (HMod.hMod.{0, 0, 0} q 3) 0 → Eq.{1} (↑k) 0) ∧ (Eq.{1} (HMod.hMod.{0, 0, 0} q 2) 1 → Eq.{1} (↑k) (HSub.hSub.{0, 0, 0} (↑q) 1)) ∧ (Eq.{1} (HMod.hMod.{0, 0, 0} q 2) 1 → (∃ m, Eq.{1} q (HPow.hPow.{0, 0, 0} m 2)) → Eq.{1} (↑k) 0))",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        }
+      ]
+    },
+    {
+      "result": "1.2",
+      "title": "1.2. Dedekind reciprocity",
+      "review_classification": "EXACT",
+      "declarations": [
+        {
+          "name": "FinalProof.Consolidation.paperI_theorem_1_2",
+          "signature": "FinalProof.Consolidation.paperI_theorem_1_2 : (∀ (a b : ℕ), LT.lt.{0} 0 a → LT.lt.{0} 0 b → a.Coprime b → Eq.{1} (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} 12 (FinalProof.dedekindZ (↑a) b)) (HMul.hMul.{0, 0, 0} 12 (FinalProof.dedekindZ (↑b) a))) (HSub.hSub.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} (HDiv.hDiv.{0, 0, 0} ↑a ↑b) (HDiv.hDiv.{0, 0, 0} ↑b ↑a)) (HDiv.hDiv.{0, 0, 0} 1 (HMul.hMul.{0, 0, 0} ↑a ↑b))) 3)) ∧ (∀ (b : ℕ), LT.lt.{0} 0 b → ∀ (x y : ℤ), x ≡ y [ZMOD ↑b] → Eq.{1} (FinalProof.dedekindZ x b) (FinalProof.dedekindZ y b)) ∧ (∀ (b : ℕ), LT.lt.{0} 0 b → ∀ (x : ℤ), (IsCoprime.{0} x ↑b → ∃ y, HMul.hMul.{0, 0, 0} x y ≡ 1 [ZMOD ↑b]) ∧ ∀ (y : ℤ), HMul.hMul.{0, 0, 0} x y ≡ 1 [ZMOD ↑b] → Eq.{1} (FinalProof.dedekindZ y b) (FinalProof.dedekindZ x b)) ∧ ∀ (b : ℕ), LT.lt.{0} 0 b → ∀ (x : ℤ), Eq.{1} (FinalProof.dedekindZ (Neg.neg.{0} x) b) (Neg.neg.{0} (FinalProof.dedekindZ x b))",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        }
+      ]
+    },
+    {
+      "result": "1.3",
+      "title": "1.3. Kural’s label and transfer results",
+      "review_classification": "STRONGER",
+      "declarations": [
+        {
+          "name": "FinalProof.Citadel73R2.paperI_theorem_1_3_complete",
+          "signature": "FinalProof.Citadel73R2.paperI_theorem_1_3_complete : ∀ (q : ℕ), LE.le.{0} 2 q → FinalProof.Citadel73.classicalLambda q ⊆ FinalProof.Citadel.Gamma q ∧ (∀ (a : ℤ) (t : ℕ), LT.lt.{0} 0 t → Dvd.dvd.{0} (↑t) (HAdd.hAdd.{0, 0, 0} (HPow.hPow.{0, 0, 0} a 2) 1) → IsCoprime.{0} (HMul.hMul.{0, 0, 0} a ↑q) ↑t → ∃ s h, HMul.hMul.{0, 0, 0} (↑t) s ≡ 1 [ZMOD ↑q] ∧ Eq.{1} (HSub.hSub.{0, 0, 0} (HSub.hSub.{0, 0, 0} (HDiv.hDiv.{0, 0, 0} (HMul.hMul.{0, 0, 0} (HSub.hSub.{0, 0, 0} (HPow.hPow.{0, 0, 0} (↑q) 2) 1) ↑a) ↑t) (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} (HSub.hSub.{0, 0, 0} (HPow.hPow.{0, 0, 0} (↑q) 2) 1) ↑a) ↑s)) (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} (↑q) 12) (FinalProof.Citadel73.classicalDedekind (HMul.hMul.{0, 0, 0} a ↑q) t))) ↑(HMul.hMul.{0, 0, 0} (↑q) h) ∧ Eq.{1} (HSub.hSub.{0, 0, 0} (HDiv.hDiv.{0, 0, 0} (HMul.hMul.{0, 0, 0} (HSub.hSub.{0, 0, 0} (HPow.hPow.{0, 0, 0} (↑q) 2) 1) ↑a) ↑t) (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} (↑q) 12) (FinalProof.Citadel73.classicalDedekind (HMul.hMul.{0, 0, 0} a ↑q) t))) (HAdd.hAdd.{0, 0, 0} (↑(HMul.hMul.{0, 0, 0} (↑q) h)) (HMul.hMul.{0, 0, 0} (HSub.hSub.{0, 0, 0} (HPow.hPow.{0, 0, 0} (↑q) 2) 1) ↑(HMul.hMul.{0, 0, 0} a s)))) ∧ (Eq.{1} (FinalProof.Citadel73.classicalLambda q) (FinalProof.Citadel.Gamma q) → ∀ (k : ℤ), IsCoprime.{0} k ↑q → (FinalProof.Citadel73.ClassicalRepresents q k ↔ (Ne.{1} (HMod.hMod.{0, 0, 0} q 3) 0 → Eq.{1} (↑k) 0) ∧ (Eq.{1} (HMod.hMod.{0, 0, 0} q 2) 1 → Eq.{1} (↑k) (HSub.hSub.{0, 0, 0} (↑q) 1)) ∧ (Eq.{1} (HMod.hMod.{0, 0, 0} q 2) 1 → (∃ m, Eq.{1} q (HPow.hPow.{0, 0, 0} m 2)) → Eq.{1} (↑k) 0)))",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        }
+      ]
+    },
+    {
+      "result": "1.4",
+      "title": "1.4. Previously established denominator cases",
+      "review_classification": "STRONGER",
+      "declarations": [
+        {
+          "name": "FinalProof.Citadel73.paperI_theorem_1_4_coverage",
+          "signature": "FinalProof.Citadel73.paperI_theorem_1_4_coverage : ∀ (q : ℕ), LE.le.{0} 2 q → Even.{0} q ∨ (∃ m, Eq.{1} q (HPow.hPow.{0, 0, 0} m 2) ∧ Odd.{0} m ∧ (Dvd.dvd.{0} 3 m ∨ Dvd.dvd.{0} 5 m)) ∨ LE.le.{0} q 200 → Eq.{1} (FinalProof.Citadel73.classicalLambda q) (FinalProof.Citadel.Gamma q)",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "FinalProof.Citadel73.paperI_theorem_1_4_numerators",
+          "signature": "FinalProof.Citadel73.paperI_theorem_1_4_numerators : ∀ (q : ℕ), LE.le.{0} 2 q → Even.{0} q ∨ (∃ m, Eq.{1} q (HPow.hPow.{0, 0, 0} m 2) ∧ Odd.{0} m ∧ (Dvd.dvd.{0} 3 m ∨ Dvd.dvd.{0} 5 m)) ∨ LE.le.{0} q 200 → ∀ (k : ℤ), IsCoprime.{0} k ↑q → (FinalProof.Citadel73.ClassicalRepresents q k ↔ (Ne.{1} (HMod.hMod.{0, 0, 0} q 3) 0 → Eq.{1} (↑k) 0) ∧ (Eq.{1} (HMod.hMod.{0, 0, 0} q 2) 1 → Eq.{1} (↑k) (HSub.hSub.{0, 0, 0} (↑q) 1)) ∧ (Eq.{1} (HMod.hMod.{0, 0, 0} q 2) 1 → (∃ m, Eq.{1} q (HPow.hPow.{0, 0, 0} m 2)) → Eq.{1} (↑k) 0))",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        }
+      ]
+    },
+    {
+      "result": "1.5",
+      "title": "1.5. Meyer’s inversion identity and Zolotarev’s lemma",
+      "review_classification": "EXACT",
+      "declarations": [
+        {
+          "name": "FinalProof.Citadel75G.paperI_theorem_1_5",
+          "signature": "FinalProof.Citadel75G.paperI_theorem_1_5 : (∀ (u : ℤ) (r : ℕ), LT.lt.{0} 0 r → Eq.{1} (u.gcd ↑r) 1 → Eq.{1} (↑(FinalProof.Citadel75E.signedInversionCount u r)) (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} (-3) ↑r) (FinalProof.dedekindZ u r)) (HDiv.hDiv.{0, 0, 0} (HMul.hMul.{0, 0, 0} (HSub.hSub.{0, 0, 0} (↑r) 1) (HSub.hSub.{0, 0, 0} (↑r) 2)) 4))) ∧ ∀ (u : ℤ) (p : ℕ) [inst : Fact (Nat.Prime p)], Odd.{0} p → Eq.{1} (u.gcd ↑p) 1 → Eq.{1} (HPow.hPow.{0, 0, 0} (-1) (FinalProof.Citadel75E.signedInversionCount u p)) (legendreSym p u)",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        }
+      ]
+    },
+    {
+      "result": "1.6",
+      "title": "1.6. Dirichlet and quadratic reciprocity",
+      "review_classification": "EXACT",
+      "declarations": [
+        {
+          "name": "FinalProof.Citadel74R1.paperI_theorem_1_6",
+          "signature": "FinalProof.Citadel74R1.paperI_theorem_1_6 : (∀ (q a : ℕ), LT.lt.{0} 0 q → a.Coprime q → Set.Infinite.{0} (Set.ofPred.{0} fun p => Nat.Prime p ∧ p ≡ a [MOD q])) ∧ (∀ (p r : ℕ) [inst : Fact (Nat.Prime p)] [inst_1 : Fact (Nat.Prime r)], Odd.{0} p → Odd.{0} r → Ne.{1} p r → Eq.{1} (HMul.hMul.{0, 0, 0} (legendreSym r ↑p) (legendreSym p ↑r)) (HPow.hPow.{0, 0, 0} (-1) (HMul.hMul.{0, 0, 0} (HDiv.hDiv.{0, 0, 0} (HSub.hSub.{0, 0, 0} p 1) 2) (HDiv.hDiv.{0, 0, 0} (HSub.hSub.{0, 0, 0} r 1) 2)))) ∧ (∀ (a b : ℕ), Odd.{0} a → Odd.{0} b → Eq.{1} (jacobiSym (↑a) b) (HMul.hMul.{0, 0, 0} (HPow.hPow.{0, 0, 0} (-1) (HMul.hMul.{0, 0, 0} (HDiv.hDiv.{0, 0, 0} (HSub.hSub.{0, 0, 0} a 1) 2) (HDiv.hDiv.{0, 0, 0} (HSub.hSub.{0, 0, 0} b 1) 2))) (jacobiSym (↑b) a))) ∧ ∀ (q : ℕ), LT.lt.{0} 1 q → Odd.{0} q → (¬∃ m, Eq.{1} q (HPow.hPow.{0, 0, 0} m 2)) → ∃ a, a.Coprime q ∧ Eq.{1} (jacobiSym (↑a) q) (-1)",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        }
+      ]
+    },
+    {
+      "result": "1.7",
+      "title": "1.7. Rademacher cocycle in the positive sector",
+      "review_classification": "EXACT",
+      "declarations": [
+        {
+          "name": "FinalProof.Consolidation.paperI_theorem_1_7",
+          "signature": "FinalProof.Consolidation.paperI_theorem_1_7 : ∀ (X Y : FinalProof.Consolidation.SL), FinalProof.Consolidation.Positive X → FinalProof.Consolidation.Positive Y → Eq.{1} (FinalProof.Consolidation.phi (HMul.hMul.{0, 0, 0} X Y)) (HSub.hSub.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} (FinalProof.Consolidation.phi X) (FinalProof.Consolidation.phi Y)) 3) ∧ Eq.{1} (FinalProof.Consolidation.psi (HMul.hMul.{0, 0, 0} X Y)) (HAdd.hAdd.{0, 0, 0} (FinalProof.Consolidation.psi X) (FinalProof.Consolidation.psi Y))",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        }
+      ]
+    },
+    {
+      "result": "1.8",
+      "title": "1.8. Newman’s eta-quotient criterion",
+      "review_classification": "SCOPED",
+      "declarations": [
+        {
+          "name": "FinalProof.Newman76T.paperI_theorem_1_8",
+          "signature": "FinalProof.Newman76T.paperI_theorem_1_8 : ∀ (N : ℕ) (r : ℕ → ℤ) (k : ℤ), LT.lt.{0} 1 N → Dvd.dvd.{0} 24 (FinalProof.Newman76H.firstSum N r) → Dvd.dvd.{0} 24 (FinalProof.Newman76H.secondSum N r) → Eq.{1} (FinalProof.Newman76H.exponentSum N r) (HMul.hMul.{0, 0, 0} 2 k) → ∃ χ, AnalyticOnNhd.{0, 0, 0} ℂ (FinalProof.Newman76H.etaQuotient N r) UpperHalfPlane.upperHalfPlaneSet ∧ (∀ (z : ℂ), Membership.mem.{0, 0} UpperHalfPlane.upperHalfPlaneSet z → Ne.{1} (FinalProof.Newman76H.etaQuotient N r z) 0) ∧ (∀ (a b c d : ℤ), Dvd.dvd.{0} (↑N) c → Eq.{1} (HSub.hSub.{0, 0, 0} (HMul.hMul.{0, 0, 0} a d) (HMul.hMul.{0, 0, 0} b c)) 1 → ∀ (z : ℂ), LT.lt.{0} 0 z.im → Eq.{1} (FinalProof.Newman76H.etaQuotient N r (HDiv.hDiv.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} (↑a) z) ↑b) (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} (↑c) z) ↑d))) (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} (↑(χ ↑d)) (HPow.hPow.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} (↑c) z) ↑d) k)) (FinalProof.Newman76H.etaQuotient N r z))) ∧ (∀ (a b c d : ℤ), Dvd.dvd.{0} (↑N) c → Eq.{1} (↑d) 1 → Eq.{1} (HSub.hSub.{0, 0, 0} (HMul.hMul.{0, 0, 0} a d) (HMul.hMul.{0, 0, 0} b c)) 1 → ∀ (z : ℂ), LT.lt.{0} 0 z.im → Eq.{1} (FinalProof.Newman76H.etaQuotient N r (HDiv.hDiv.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} (↑a) z) ↑b) (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} (↑c) z) ↑d))) (HMul.hMul.{0, 0, 0} (HPow.hPow.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} (↑c) z) ↑d) k) (FinalProof.Newman76H.etaQuotient N r z))) ∧ (∀ (e : ℕ), N.Coprime e → Odd.{0} e → Eq.{1} (χ ↑e) (jacobiSym (FinalProof.Newman76I.characterNumerator N r k) e)) ∧ Eq.{1} (↑(FinalProof.Newman76I.characterNumerator N r k)) (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} (HPow.hPow.{0, 0, 0} (-1) k) (∏ δ ∈ N.divisors, HPow.hPow.{0, 0, 0} (↑δ) (r δ))) (HPow.hPow.{0, 0, 0} (∏ δ ∈ N.divisors, HPow.hPow.{0, 0, 0} (↑δ) (Neg.neg.{0} (r δ)).toNat) 2)) ∧ (∀ (a b c d : ℤ), Eq.{1} (HSub.hSub.{0, 0, 0} (HMul.hMul.{0, 0, 0} a d) (HMul.hMul.{0, 0, 0} b c)) 1 → ∃ m H, AnalyticAt.{0, 0, 0} ℂ H 0 ∧ ∀ (z : ℂ), LT.lt.{0} 0 z.im → Eq.{1} (H (Function.Periodic.qParam (↑N) z)) (HMul.hMul.{0, 0, 0} (HPow.hPow.{0, 0, 0} (Function.Periodic.qParam (↑N) z) m) (FinalProof.Newman76S.slash N r k a b c d z))) ∧ (IsSquare.{0} (HMul.hMul.{0, 0, 0} (HPow.hPow.{0, 0, 0} (-1) k) (∏ δ ∈ N.divisors, HPow.hPow.{0, 0, 0} (↑δ) (r δ))) → Eq.{1} χ 1) ∧ (Eq.{1} k 0 → IsSquare.{0} (∏ δ ∈ N.divisors, HPow.hPow.{0, 0, 0} (↑δ) (r δ)) → ∀ (a b c d : ℤ), Dvd.dvd.{0} (↑N) c → Eq.{1} (HSub.hSub.{0, 0, 0} (HMul.hMul.{0, 0, 0} a d) (HMul.hMul.{0, 0, 0} b c)) 1 → ∀ (z : ℂ), LT.lt.{0} 0 z.im → Eq.{1} (FinalProof.Newman76H.etaQuotient N r (HDiv.hDiv.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} (↑a) z) ↑b) (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} (↑c) z) ↑d))) (FinalProof.Newman76H.etaQuotient N r z))",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        }
+      ]
+    },
+    {
+      "result": "1.9",
+      "title": "1.9. Generalized eta-quotient modularity criterion",
+      "review_classification": "SCOPED + STRONGER",
+      "declarations": [
+        {
+          "name": "FinalProof.Batch90.paperI_theorem_1_9",
+          "signature": "FinalProof.Batch90.paperI_theorem_1_9 : FinalProof.Concordance91C.Theorem19Statement",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        }
+      ]
+    },
+    {
+      "result": "1.10",
+      "title": "1.10. Bounded denominators of congruence modular units",
+      "review_classification": "SCOPED",
+      "declarations": [
+        {
+          "name": "FinalProof.Batch85G.paperI_theorem_1_10_analytic",
+          "signature": "FinalProof.Batch85G.paperI_theorem_1_10_analytic : ∀ (Γ : Subgroup.{0} (Matrix.SpecialLinearGroup.{0, 0} (Fin 2) ℤ)) (L M : ℕ) [NeZero.{0} L] [NeZero.{0} M], LE.le.{0} (CongruenceSubgroup.Gamma L) Γ → ∀ (f : UpperHalfPlane → ℂ), MDiff f → (∀ (B : Matrix.SpecialLinearGroup.{0, 0} (Fin 2) ℤ), Membership.mem.{0, 0} Γ B → ∀ (z : UpperHalfPlane), Eq.{1} (f (HSMul.hSMul.{0, 0, 0} B z)) (f z)) → (∀ (B : Matrix.SpecialLinearGroup.{0, 0} (Fin 2) ℤ), ∃ w, LT.lt.{0} 0 w ∧ Function.Periodic.{0, 0} (Function.comp.{1, 1, 1} (fun z => f (HSMul.hSMul.{0, 0, 0} B z)) ↑UpperHalfPlane.ofComplex) ↑↑w ∧ MeromorphicAt.{0, 0} (UpperHalfPlane.cuspFunction ↑w fun z => f (HSMul.hSMul.{0, 0, 0} B z)) 0) → ∀ (A : Matrix.SpecialLinearGroup.{0, 0} (Fin 2) ℤ) (s : ℕ) (H : PowerSeries.{0} ℚ), Function.Periodic.{0, 0} (Function.comp.{1, 1, 1} (HMul.hMul.{0, 0, 0} (fun z => HPow.hPow.{0, 0, 0} (Function.Periodic.qParam ↑M ↑z) s) fun z => f (HSMul.hSMul.{0, 0, 0} A z)) ↑UpperHalfPlane.ofComplex) ↑↑M → AnalyticAt.{0, 0, 0} ℂ (UpperHalfPlane.cuspFunction (↑M) (HMul.hMul.{0, 0, 0} (fun z => HPow.hPow.{0, 0, 0} (Function.Periodic.qParam ↑M ↑z) s) fun z => f (HSMul.hSMul.{0, 0, 0} A z))) 0 → Eq.{1} (UpperHalfPlane.qExpansion (↑M) (HMul.hMul.{0, 0, 0} (fun z => HPow.hPow.{0, 0, 0} (Function.Periodic.qParam ↑M ↑z) s) fun z => f (HSMul.hSMul.{0, 0, 0} A z))) ((PowerSeries.map.{0, 0} (Rat.castHom.{0} ℂ)) H) → ∃ D, Ne.{1} D 0 ∧ ∀ (n : ℕ), ∃ a, Eq.{1} (HMul.hMul.{0, 0, 0} (↑D) ((PowerSeries.coeff.{0} n) H)) ↑a",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "FinalProof.Batch86.paperI_theorem_1_10_unit",
+          "signature": "FinalProof.Batch86.paperI_theorem_1_10_unit : ∀ (Γ : Subgroup.{0} (Matrix.SpecialLinearGroup.{0, 0} (Fin 2) ℤ)) (f : UpperHalfPlane → ℂ), FinalProof.Batch86.IsCongruenceModularUnit Γ f → ∀ (A : Matrix.SpecialLinearGroup.{0, 0} (Fin 2) ℤ) (M s : ℕ) [NeZero.{0} M] (H : PowerSeries.{0} ℚ), FinalProof.Batch86.HasRationalLaurentExpansion f A M s H → ∃ D, Ne.{1} D 0 ∧ ∀ (n : ℕ), ∃ a, Eq.{1} (HMul.hMul.{0, 0, 0} (↑D) ((PowerSeries.coeff.{0} n) H)) ↑a",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        }
+      ]
+    },
+    {
+      "result": "1.11",
+      "title": "1.11. Gauss lemma for bounded-denominator power series",
+      "review_classification": "EXACT",
+      "declarations": [
+        {
+          "name": "FinalProof.GaussLemma.gauss_lemma_bounded_denominators",
+          "signature": "FinalProof.GaussLemma.gauss_lemma_bounded_denominators : ∀ (A B : PowerSeries.{0} ℚ), Eq.{1} ((PowerSeries.coeff.{0} 0) A) 1 → Eq.{1} ((PowerSeries.coeff.{0} 0) B) 1 → FinalProof.GaussLemma.BoundedDenominators A → FinalProof.GaussLemma.BoundedDenominators B → FinalProof.GaussLemma.IntegralSeries (HMul.hMul.{0, 0, 0} A B) → FinalProof.GaussLemma.IntegralSeries A ∧ FinalProof.GaussLemma.IntegralSeries B",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        }
+      ]
+    },
+    {
+      "result": "1.12",
+      "title": "1.12. Exact logarithmic eta transformation",
+      "review_classification": "EXACT",
+      "declarations": [
+        {
+          "name": "FinalProof.LogRademacher57B.paper1_theorem_1_12",
+          "signature": "FinalProof.LogRademacher57B.paper1_theorem_1_12 : ∀ (ell : ℂ → ℂ), FinalProof.ExactLog.IsEtaLog ell → ∀ (M : Matrix.SpecialLinearGroup.{0, 0} (Fin 2) ℤ), LT.lt.{0} 0 (↑M 1 0) → ∀ (z : UpperHalfPlane), Eq.{1} (HSub.hSub.{0, 0, 0} (ell ↑(HSMul.hSMul.{0, 0, 0} M z)) (ell ↑z)) (HAdd.hAdd.{0, 0, 0} (HDiv.hDiv.{0, 0, 0} (Complex.log (HDiv.hDiv.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} ↑(↑M 1 0) ↑z) ↑(↑M 1 1)) Complex.I)) 2) (HDiv.hDiv.{0, 0, 0} (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} (↑Real.pi) Complex.I) ↑(FinalProof.LogRademacher57B.phiSigned57 (↑M 0 0) (↑M 0 1) (↑M 1 0) (↑M 1 1))) 12))",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "FinalProof.LogRademacher57B.fixed_log_theorem_1_12",
+          "signature": "FinalProof.LogRademacher57B.fixed_log_theorem_1_12 : ∀ (M : Matrix.SpecialLinearGroup.{0, 0} (Fin 2) ℤ), LT.lt.{0} 0 (↑M 1 0) → ∀ (z : UpperHalfPlane), have ell := FinalProof.Lemma52Canonical.chosenEtaLog54C1; Eq.{1} (HSub.hSub.{0, 0, 0} (ell ↑(HSMul.hSMul.{0, 0, 0} M z)) (ell ↑z)) (HAdd.hAdd.{0, 0, 0} (HDiv.hDiv.{0, 0, 0} (Complex.log (HDiv.hDiv.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} ↑(↑M 1 0) ↑z) ↑(↑M 1 1)) Complex.I)) 2) (HDiv.hDiv.{0, 0, 0} (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} (↑Real.pi) Complex.I) ↑(FinalProof.LogRademacher57B.phiSigned57 (↑M 0 0) (↑M 0 1) (↑M 1 0) (↑M 1 1))) 12))",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "FinalProof.eta_add_one_48",
+          "signature": "FinalProof.eta_add_one_48 : ∀ (z : ℂ), Eq.{1} (ModularForm.eta (HAdd.hAdd.{0, 0, 0} z 1)) (HMul.hMul.{0, 0, 0} (Complex.exp (HDiv.hDiv.{0, 0, 0} (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 ↑Real.pi) Complex.I) 24)) (ModularForm.eta z))",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "FinalProof.ExactLog.eta_log_T_56",
+          "signature": "FinalProof.ExactLog.eta_log_T_56 : ∀ (ell : ℂ → ℂ), FinalProof.ExactLog.IsEtaLog ell → ∀ (z : ℂ), LT.lt.{0} 0 z.im → Eq.{1} (ell (HAdd.hAdd.{0, 0, 0} z 1)) (HAdd.hAdd.{0, 0, 0} (ell z) (HDiv.hDiv.{0, 0, 0} (HMul.hMul.{0, 0, 0} (↑Real.pi) Complex.I) 12))",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        }
+      ]
+    },
+    {
+      "result": "2.1",
+      "title": "2.1. Dedekind bridge and integral label",
+      "review_classification": "EXACT",
+      "declarations": [
+        {
+          "name": "FinalProof.Consolidation.paperI_lemma_2_1",
+          "signature": "FinalProof.Consolidation.paperI_lemma_2_1 : ∀ (q : ℕ), LT.lt.{0} 1 q → Odd.{0} q → ∀ (A : FinalProof.Consolidation.SL), Membership.mem.{0, 0} (FinalProof.Consolidation.family q) A → have D := (↑A 0 0).toNat; have u := (↑A 0 1).toNat; have t := (↑A 1 1).toNat; have d := q.gcd 3; have H := HDiv.hDiv.{0, 0, 0} (HMul.hMul.{0, 0, 0} (↑d) (HSub.hSub.{0, 0, 0} (HPow.hPow.{0, 0, 0} (↑q) 2) 1)) 12; Eq.{1} (FinalProof.Consolidation.weight d A) (HAdd.hAdd.{0, 0, 0} (HDiv.hDiv.{0, 0, 0} (HMul.hMul.{0, 0, 0} (↑u) H) ↑t) (HMul.hMul.{0, 0, 0} (↑d) (FinalProof.dedekindNat u t))) ∧ (∃ w, Eq.{1} (FinalProof.Consolidation.weight d A) ↑w) ∧ Eq.{1} (FinalProof.originalKuralLabel23 q u t) (HMul.hMul.{0, 0, 0} (HDiv.hDiv.{0, 0, 0} (HMul.hMul.{0, 0, 0} 12 ↑q) ↑d) (FinalProof.Consolidation.weight d A)) ∧ FinalProof.Consolidation.RepresentsKural q D u t (FinalProof.originalKuralLabel23 q u t)",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        }
+      ]
+    },
+    {
+      "result": "2.2",
+      "title": "2.2. Positive palindrome and powers",
+      "review_classification": "EXACT",
+      "declarations": [
+        {
+          "name": "FinalProof.Consolidation.paperI_lemma_2_2",
+          "signature": "FinalProof.Consolidation.paperI_lemma_2_2 : ∀ (q : ℕ), LT.lt.{0} 1 q → Odd.{0} q → ∀ (A B : FinalProof.Consolidation.SL), Membership.mem.{0, 0} (FinalProof.Consolidation.family q) A → Membership.mem.{0, 0} (FinalProof.Consolidation.family q) B → ∀ (n : ℕ), LE.le.{0} 1 n → Membership.mem.{0, 0} (FinalProof.Consolidation.family q) (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} A (HPow.hPow.{0, 0, 0} B n)) A) ∧ Membership.mem.{0, 0} (FinalProof.Consolidation.family q) (HPow.hPow.{0, 0, 0} A n) ∧ Eq.{1} (FinalProof.Consolidation.weight (q.gcd 3) (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} A (HPow.hPow.{0, 0, 0} B n)) A)) (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 (FinalProof.Consolidation.weight (q.gcd 3) A)) (HMul.hMul.{0, 0, 0} (↑n) (FinalProof.Consolidation.weight (q.gcd 3) B))) ∧ Eq.{1} (FinalProof.Consolidation.weight (q.gcd 3) (HPow.hPow.{0, 0, 0} A n)) (HMul.hMul.{0, 0, 0} (↑n) (FinalProof.Consolidation.weight (q.gcd 3) A))",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        }
+      ]
+    },
+    {
+      "result": "3.1",
+      "title": "3.1. Explicit power-of-two seed",
+      "review_classification": "EXACT",
+      "declarations": [
+        {
+          "name": "FinalProof.Consolidation59.paperI_lemma_3_1_59",
+          "signature": "FinalProof.Consolidation59.paperI_lemma_3_1_59 : ∀ (q v k : ℕ), LT.lt.{0} 1 q → Odd.{0} q → LE.le.{0} 3 v → Odd.{0} k → Eq.{1} (HMul.hMul.{0, 0, 0} q q) (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} (HPow.hPow.{0, 0, 0} 2 v) k) 1) → have T := HPow.hPow.{0, 0, 0} 2 v; have u := HAdd.hAdd.{0, 0, 0} k T; have t := HDiv.hDiv.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} k u) 1) 2; have D := HMul.hMul.{0, 0, 0} 2 (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} q q) (HMul.hMul.{0, 0, 0} T T)); ∃ (det : Eq.{1} (HMul.hMul.{0, 0, 0} D t) (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} q q) u) u) 1)), Membership.mem.{0, 0} (FinalProof.Consolidation.family q) (FinalProof.Consolidation.familyMatrix q D u t det) ∧ Eq.{1} (FinalProof.Consolidation.weight (q.gcd 3) (FinalProof.Consolidation.familyMatrix q D u t det)) (HMul.hMul.{0, 0, 0} ↑(q.gcd 3) ↑(HPow.hPow.{0, 0, 0} 2 (HSub.hSub.{0, 0, 0} v 3)))",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        }
+      ]
+    },
+    {
+      "result": "3.2",
+      "title": "3.2. Jacobi-symbol parity witness",
+      "review_classification": "EXACT",
+      "declarations": [
+        {
+          "name": "FinalProof.Citadel64FR2.paperI_lemma_3_2",
+          "signature": "FinalProof.Citadel64FR2.paperI_lemma_3_2 : ∀ (q : ℕ), LT.lt.{0} 1 q → Odd.{0} q → (¬∃ m, Eq.{1} q (HPow.hPow.{0, 0, 0} m 2)) → ∃ B, Membership.mem.{0, 0} (FinalProof.Consolidation.family q) B ∧ ∃ w, Eq.{1} (FinalProof.Consolidation.weight (q.gcd 3) B) ↑w ∧ Odd.{0} w",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        }
+      ]
+    },
+    {
+      "result": "3.3",
+      "title": "3.3. Odd-nonsquare auxiliary coverage",
+      "review_classification": "EXACT",
+      "declarations": [
+        {
+          "name": "FinalProof.Citadel.paperI_theorem_3_3",
+          "signature": "FinalProof.Citadel.paperI_theorem_3_3 : ∀ (q : ℕ), LT.lt.{0} 1 q → Odd.{0} q → (¬∃ m, Eq.{1} q (HPow.hPow.{0, 0, 0} m 2)) → Eq.{1} (FinalProof.Consolidation59.Lambda59 q) (FinalProof.Citadel.Gamma q) ∧ Eq.{1} (FinalProof.Citadel.Gamma q) (FinalProof.Citadel.Gamma12 q)",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        }
+      ]
+    },
+    {
+      "result": "4.1",
+      "title": "4.1. Square-case primitive gluing",
+      "review_classification": "EXACT",
+      "declarations": [
+        {
+          "name": "FinalProof.Consolidation60.paperI_lemma_4_1_60",
+          "signature": "FinalProof.Consolidation60.paperI_lemma_4_1_60 : ∀ (m : ℕ), LT.lt.{0} 1 m → m.Coprime 6 → (∃ B, Membership.mem.{0, 0} (FinalProof.Consolidation.family (HPow.hPow.{0, 0, 0} m 2)) B ∧ ∃ w, Eq.{1} (FinalProof.Consolidation.weight 1 B) ↑w ∧ w ≡ 2 [ZMOD 4]) → Eq.{1} (FinalProof.Consolidation59.Lambda59 (HPow.hPow.{0, 0, 0} m 2)) (FinalProof.Consolidation59.Gamma24_59 (HPow.hPow.{0, 0, 0} m 2))",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        }
+      ]
+    },
+    {
+      "result": "4.2",
+      "title": "4.2. An elementary square family",
+      "review_classification": "EXACT",
+      "declarations": [
+        {
+          "name": "FinalProof.Consolidation.paperI_lemma_4_2",
+          "signature": "FinalProof.Consolidation.paperI_lemma_4_2 : ∀ (m : ℕ), m ≡ 3 [MOD 8] ∨ m ≡ 5 [MOD 8] → m.Coprime 6 → ∃ B, Membership.mem.{0, 0} (FinalProof.Consolidation.family (HPow.hPow.{0, 0, 0} m 2)) B ∧ ∃ w, Eq.{1} (FinalProof.Consolidation.weight 1 B) ↑w ∧ w ≡ 2 [ZMOD 4]",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        }
+      ]
+    },
+    {
+      "result": "5.1",
+      "title": "5.1. Modular eta quotient",
+      "review_classification": "SCOPED",
+      "declarations": [
+        {
+          "name": "FinalProof.Test77B.paperI_lemma_5_1_actual_width",
+          "signature": "FinalProof.Test77B.paperI_lemma_5_1_actual_width : ∀ (m : ℕ), LT.lt.{0} 1 m → Odd.{0} m → m.Coprime 6 → have N := HPow.hPow.{0, 0, 0} m 4; have f := fun z => HDiv.hDiv.{0, 0, 0} (ModularForm.eta (HMul.hMul.{0, 0, 0} (↑N) z)) (ModularForm.eta z); AnalyticOnNhd.{0, 0, 0} ℂ f UpperHalfPlane.upperHalfPlaneSet ∧ (∀ (z : ℂ), Membership.mem.{0, 0} UpperHalfPlane.upperHalfPlaneSet z → Ne.{1} (f z) 0) ∧ (∀ (a b c d : ℤ), Dvd.dvd.{0} (↑N) c → Eq.{1} (HSub.hSub.{0, 0, 0} (HMul.hMul.{0, 0, 0} a d) (HMul.hMul.{0, 0, 0} b c)) 1 → ∀ (z : ℂ), LT.lt.{0} 0 z.im → Eq.{1} (f (HDiv.hDiv.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} (↑a) z) ↑b) (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} (↑c) z) ↑d))) (f z)) ∧ ∀ (a b c d : ℤ), Eq.{1} (HSub.hSub.{0, 0, 0} (HMul.hMul.{0, 0, 0} a d) (HMul.hMul.{0, 0, 0} b c)) 1 → have w := HDiv.hDiv.{0, 0, 0} N (N.gcd (HMul.hMul.{0, 0, 0} c c).natAbs); LT.lt.{0} 0 w ∧ Dvd.dvd.{0} (↑N) (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} c c) ↑w) ∧ ∃ j H, AnalyticAt.{0, 0, 0} ℂ H 0 ∧ ∀ (z : ℂ), LT.lt.{0} 0 z.im → Eq.{1} (H (Function.Periodic.qParam (↑w) z)) (HMul.hMul.{0, 0, 0} (HPow.hPow.{0, 0, 0} (Function.Periodic.qParam (↑w) z) j) (f (HDiv.hDiv.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} (↑a) z) ↑b) (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} (↑c) z) ↑d))))",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        }
+      ]
+    },
+    {
+      "result": "5.2",
+      "title": "5.2. The square-root character",
+      "review_classification": "EXACT",
+      "declarations": [
+        {
+          "name": "FinalProof.Consolidation58.paper1_lemma_5_2_exact_58",
+          "signature": "FinalProof.Consolidation58.paper1_lemma_5_2_exact_58 : ∀ (m : ℕ), LT.lt.{0} 1 m → m.Coprime 6 → ∀ (ell : ℂ → ℂ), DifferentiableOn.{0, 0, 0} ℂ ell FinalProof.H40 → (∀ (z : ℂ), Membership.mem.{0, 0} FinalProof.H40 z → Eq.{1} (Complex.exp (ell z)) (ModularForm.eta z)) → DifferentiableOn.{0, 0, 0} ℂ (FinalProof.Lemma52Character.g54 (HPow.hPow.{0, 0, 0} m 4) ell) FinalProof.H40 ∧ (∀ (z : ℂ), Membership.mem.{0, 0} FinalProof.H40 z → Ne.{1} (FinalProof.Lemma52Character.g54 (HPow.hPow.{0, 0, 0} m 4) ell z) 0) ∧ (∀ (z : ℂ), Membership.mem.{0, 0} FinalProof.H40 z → Eq.{1} (HPow.hPow.{0, 0, 0} (FinalProof.Lemma52Character.g54 (HPow.hPow.{0, 0, 0} m 4) ell z) 2) (FinalProof.actualEtaQuotient33 (HPow.hPow.{0, 0, 0} m 4) z)) ∧ ∃ χ, ∀ (γ : ↥(FinalProof.actualGamma0_44_R3 m)) (z : UpperHalfPlane), Eq.{1} (FinalProof.Lemma52Character.g54 (HPow.hPow.{0, 0, 0} m 4) ell ↑(FinalProof.actualGamma0Action_44_R3 m γ z)) (HMul.hMul.{0, 0, 0} (↑↑(χ γ)) (FinalProof.Lemma52Character.g54 (HPow.hPow.{0, 0, 0} m 4) ell ↑z))",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        }
+      ]
+    },
+    {
+      "result": "5.3",
+      "title": "5.3. Descent of an invariant square root",
+      "review_classification": "SCOPED",
+      "declarations": [
+        {
+          "name": "FinalProof.Test83.paperI_lemma_5_3",
+          "signature": "FinalProof.Test83.paperI_lemma_5_3 : ∀ (m : ℕ) (hm : LT.lt.{0} 1 m) (hc : m.Coprime 6), Eq.{1} (FinalProof.Lemma53CuspR6.actualFixedChi55R6 m hm hc) 1 → ∃ F, FinalProof.Test83.IsMeromorphicModularUnit m F ∧ ∀ (z : UpperHalfPlane), Eq.{1} (F (FinalProof.Test80A.project m z)) (FinalProof.Lemma52Canonical.manuscriptRoot54C1 (HPow.hPow.{0, 0, 0} m 4) ↑z)",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "FinalProof.Batch86.paperI_lemma_5_3_shared",
+          "signature": "FinalProof.Batch86.paperI_lemma_5_3_shared : ∀ (m : ℕ) (hm : LT.lt.{0} 1 m) (hc : m.Coprime 6), Eq.{1} (FinalProof.Lemma53CuspR6.actualFixedChi55R6 m hm hc) 1 → ∃ F, FinalProof.Test83.IsMeromorphicModularUnit m F ∧ (∀ (z : UpperHalfPlane), Eq.{1} (F (FinalProof.Test80A.project m z)) (FinalProof.Lemma52Canonical.manuscriptRoot54C1 (HPow.hPow.{0, 0, 0} m 4) ↑z)) ∧ FinalProof.Batch86.IsCongruenceModularUnit (FinalProof.actualGamma0_44_R3 m) fun z => FinalProof.Lemma52Canonical.manuscriptRoot54C1 (HPow.hPow.{0, 0, 0} m 4) ↑z",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        }
+      ]
+    },
+    {
+      "result": "5.4",
+      "title": "5.4. Nontriviality by eta-exponent integrality",
+      "review_classification": "SCOPED",
+      "declarations": [
+        {
+          "name": "FinalProof.FinalAudit91.paperI_theorem_5_4_manuscript_route",
+          "signature": "FinalProof.FinalAudit91.paperI_theorem_5_4_manuscript_route : ∀ (m : ℕ) (hm : LT.lt.{0} 1 m) (hc : m.Coprime 6), Ne.{1} (FinalProof.Lemma53CuspR6.actualFixedChi55R6 m hm hc) 1",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "FinalProof.Concordance91C.paperI_theorem_5_4",
+          "signature": "FinalProof.Concordance91C.paperI_theorem_5_4 : ∀ (m : ℕ) (hm : LT.lt.{0} 1 m) (hc : m.Coprime 6), Ne.{1} (FinalProof.Lemma53CuspR6.actualFixedChi55R6 m hm hc) 1",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        }
+      ]
+    },
+    {
+      "result": "5.5",
+      "title": "5.5. A formal power-series integrality test",
+      "review_classification": "EXACT",
+      "declarations": [
+        {
+          "name": "FinalProof.Consolidation58.paper1_lemma_5_5_58",
+          "signature": "FinalProof.Consolidation58.paper1_lemma_5_5_58 : ∀ (H : PowerSeries.{0} ℚ), Eq.{1} ((PowerSeries.coeff.{0} 0) H) 1 → FinalProof.Consolidation58.BoundedDen58 H → FinalProof.Consolidation58.IntCoeffs58 (HPow.hPow.{0, 0, 0} H 2) → FinalProof.Consolidation58.IntCoeffs58 H",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        }
+      ]
+    },
+    {
+      "result": "5.6",
+      "title": "5.6. Alternative bounded-denominator proof of nontriviality",
+      "review_classification": "SCOPED",
+      "declarations": [
+        {
+          "name": "FinalProof.ExternalBridge.paperI_theorem_5_6",
+          "signature": "FinalProof.ExternalBridge.paperI_theorem_5_6 : ∀ (m : ℕ) (hm : LT.lt.{0} 1 m) (hc : m.Coprime 6), Ne.{1} (FinalProof.Lemma53CuspR6.actualFixedChi55R6 m hm hc) 1",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        }
+      ]
+    },
+    {
+      "result": "5.9",
+      "title": "5.9. Exact logarithmic multiplier",
+      "review_classification": "EXACT",
+      "declarations": [
+        {
+          "name": "FinalProof.Lemma59Exact57C.paper1_lemma_5_9",
+          "signature": "FinalProof.Lemma59Exact57C.paper1_lemma_5_9 : ∀ (m : ℕ) (hm : LT.lt.{0} 1 m) (hcop : m.Coprime 6) (γ : ↥(FinalProof.actualGamma0_44_R3 m)) (c : ℤ), LT.lt.{0} 0 c → Eq.{1} (↑↑γ 1 0) (HMul.hMul.{0, 0, 0} (↑(HPow.hPow.{0, 0, 0} m 4)) c) → ∃ k, Eq.{1} (FinalProof.Lemma59Exact57C.phase57C m γ c) (HMul.hMul.{0, 0, 0} 24 ↑k) ∧ ∀ (z : UpperHalfPlane), Eq.{1} (HDiv.hDiv.{0, 0, 0} (FinalProof.Lemma52Canonical.manuscriptRoot54C1 (HPow.hPow.{0, 0, 0} m 4) ↑(FinalProof.actualGamma0Action_44_R3 m γ z)) (FinalProof.Lemma52Canonical.manuscriptRoot54C1 (HPow.hPow.{0, 0, 0} m 4) ↑z)) (Complex.exp (HDiv.hDiv.{0, 0, 0} (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} (↑Real.pi) Complex.I) ↑(FinalProof.Lemma59Exact57C.phase57C m γ c)) 24)) ∧ Eq.{1} (Complex.exp (HDiv.hDiv.{0, 0, 0} (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} (↑Real.pi) Complex.I) ↑(FinalProof.Lemma59Exact57C.phase57C m γ c)) 24)) (HPow.hPow.{0, 0, 0} (-1) k) ∧ Eq.{1} (↑↑((FinalProof.Lemma53CuspR6.actualFixedChi55R6 m hm hcop) γ)) (HPow.hPow.{0, 0, 0} (-1) k)",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        }
+      ]
+    },
+    {
+      "result": "5.10",
+      "title": "5.10. Transpose identity with explicit semigroup proof",
+      "review_classification": "EXACT",
+      "declarations": [
+        {
+          "name": "FinalProof.phi_transpose_clean_14",
+          "signature": "FinalProof.phi_transpose_clean_14 : ∀ (a b c d : ℕ), LT.lt.{0} 0 b → LT.lt.{0} 0 c → LT.lt.{0} 0 d → Eq.{1} (HMul.hMul.{0, 0, 0} a d) (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} b c) 1) → Eq.{1} (HAdd.hAdd.{0, 0, 0} (FinalProof.phiPositive a b c d) (FinalProof.phiPositive a c b d)) 6",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        }
+      ]
+    },
+    {
+      "result": "5.11",
+      "title": "5.11. Homomorphism and symmetrization",
+      "review_classification": "EXACT",
+      "declarations": [
+        {
+          "name": "FinalProof.Consolidation58.paper1_lemma_5_11_shared_58",
+          "signature": "FinalProof.Consolidation58.paper1_lemma_5_11_shared_58 : ∀ (m : ℕ), LT.lt.{0} 1 m → m.Coprime 6 → ∀ (G : ↥(FinalProof.actualGamma0_44_R3 m)), FinalProof.Consolidation.Positive ↑G → ∀ (c : ℤ), Eq.{1} (↑↑G 1 0) (HMul.hMul.{0, 0, 0} (↑(HPow.hPow.{0, 0, 0} m 4)) c) → ∃ S, Eq.{1} (↑↑S 0 0) (↑↑G 0 0) ∧ Eq.{1} (↑↑S 0 1) c ∧ Eq.{1} (↑↑S 1 0) (HMul.hMul.{0, 0, 0} (↑(HPow.hPow.{0, 0, 0} m 4)) (↑↑G 0 1)) ∧ Eq.{1} (↑↑S 1 1) (↑↑G 1 1) ∧ FinalProof.Consolidation.Positive ↑S ∧ Membership.mem.{0, 0} (FinalProof.Consolidation.family (HPow.hPow.{0, 0, 0} m 2)) ↑(HMul.hMul.{0, 0, 0} G S) ∧ Eq.{1} (FinalProof.Lemma59Exact57C.phase57C m S (↑↑G 0 1)) (FinalProof.Lemma59Exact57C.phase57C m G c) ∧ Eq.{1} (FinalProof.Lemma59Exact57C.phase57C m (HMul.hMul.{0, 0, 0} G S) (↑↑(HMul.hMul.{0, 0, 0} G S) 0 1)) (HMul.hMul.{0, 0, 0} 2 (FinalProof.Lemma59Exact57C.phase57C m G c)) ∧ Eq.{1} (FinalProof.Consolidation.weight 1 ↑(HMul.hMul.{0, 0, 0} G S)) (HDiv.hDiv.{0, 0, 0} (FinalProof.Lemma59Exact57C.phase57C m G c) 12)",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        }
+      ]
+    },
+    {
+      "result": "5.12",
+      "title": "5.12. Positive representative of a negative character",
+      "review_classification": "EXACT",
+      "declarations": [
+        {
+          "name": "FinalProof.Consolidation58.paper1_lemma_5_12_shared_58",
+          "signature": "FinalProof.Consolidation58.paper1_lemma_5_12_shared_58 : ∀ (m : ℕ) (hm : LT.lt.{0} 1 m) (hcop : m.Coprime 6), Eq.{1} (HMod.hMod.{0, 0, 0} (HPow.hPow.{0, 0, 0} m 4) 48) 1 → Ne.{1} (FinalProof.Lemma53CuspR6.actualFixedChi55R6 m hm hcop) 1 → ∃ G, FinalProof.Consolidation.Positive ↑G ∧ Eq.{1} ((FinalProof.Lemma53CuspR6.actualFixedChi55R6 m hm hcop) G) (-1)",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        }
+      ]
+    },
+    {
+      "result": "5.13",
+      "title": "5.13. Universal odd-square witness from a modular-unit character",
+      "review_classification": "EXACT",
+      "declarations": [
+        {
+          "name": "FinalProof.SquareClosure63.paperI_theorem_5_13",
+          "signature": "FinalProof.SquareClosure63.paperI_theorem_5_13 : ∀ (m : ℕ), LT.lt.{0} 1 m → Odd.{0} m → m.Coprime 6 → (∃ C, Membership.mem.{0, 0} (FinalProof.Consolidation.family (HPow.hPow.{0, 0, 0} m 2)) C ∧ ∃ w, Eq.{1} (FinalProof.Consolidation.weight 1 C) ↑w ∧ w ≡ 2 [ZMOD 4]) ∧ Eq.{1} (FinalProof.Consolidation59.Lambda59 (HPow.hPow.{0, 0, 0} m 2)) (FinalProof.Consolidation59.Gamma24_59 (HPow.hPow.{0, 0, 0} m 2))",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        }
+      ]
+    },
+    {
+      "result": "A.1",
+      "title": "A.1. Parabolic-word obstruction",
+      "review_classification": "EXACT",
+      "declarations": [
+        {
+          "name": "FinalProof.Test79BR1.paperI_proposition_A_1",
+          "signature": "FinalProof.Test79BR1.paperI_proposition_A_1 : ∀ (m : ℕ) (hm : LT.lt.{0} 1 m) (hc6 : m.Coprime 6), Eq.{1} (HMod.hMod.{0, 0, 0} (HPow.hPow.{0, 0, 0} m 4) 48) 1 → ∀ (last : FinalProof.Test79A.Block) (rest : List.{0} FinalProof.Test79A.Block), Eq.{1} (↑↑(FinalProof.Test79BR1.actualWord m hm last rest)) (FinalProof.Test79BR1.matrixWord 1 (HPow.hPow.{0, 0, 0} m 4) last rest) ∧ (have G := FinalProof.Test79A.word 1 (HPow.hPow.{0, 0, 0} m 4) last rest; have K := FinalProof.Test79A.word (HPow.hPow.{0, 0, 0} m 4) 1 last rest; Eq.{1} (HSub.hSub.{0, 0, 0} (FinalProof.LogRademacher57B.phiSigned57 ↑K.a ↑K.b ↑K.c ↑K.d) (FinalProof.LogRademacher57B.phiSigned57 ↑G.a ↑G.b ↑G.c ↑G.d)) (HMul.hMul.{0, 0, 0} (HSub.hSub.{0, 0, 0} (↑(HPow.hPow.{0, 0, 0} m 4)) 1) ↑(FinalProof.Test79A.exponentSum last rest))) ∧ Eq.{1} ((FinalProof.Lemma53CuspR6.actualFixedChi55R6 m hm hc6) (FinalProof.Test79BR1.actualWord m hm last rest)) 1",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        }
+      ]
+    }
+  ]
+}

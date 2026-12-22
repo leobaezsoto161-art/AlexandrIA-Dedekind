@@ -1,0 +1,84 @@
+{
+  "status": "PASS_STATIC_INTEGRITY_AND_MANUSCRIPT_PRESERVATION",
+  "mathematical_environments_identical_to_V3_R2": {
+    "theorem": 16,
+    "lemma": 14,
+    "proposition": 1,
+    "proof": 20,
+    "equation": 35
+  },
+  "historical_R19_evidence_sha256": "3f38c621084d18b7e642a4693f930bedb62fd5b89e0945dd987ac786254c416c",
+  "distribution_source_sha256": "2545edf1627ebb5d74c281ca77a5438e988da32491c1f9475730693c370fd869",
+  "third_party_lean_files_unchanged_from_R19": 427,
+  "comment_only_modified_lean_files": 16,
+  "historical_R19_build": "PASS",
+  "distribution_build": "NOT_RUN",
+  "third_party_upstream_exact_revision_and_pre_R19_modification_history": "NOT_ESTABLISHED",
+  "human_peer_review": "NOT_CLAIMED",
+  "DOI": "NOT_ASSIGNED",
+  "public_title": "Modular Units and Rademacher Weights: A Formally Verified Proof of Kural's and Girstmair's Conjectures",
+  "retitle_previous_distribution_sha256": "25e99f4a5ef98432b2bb236ca327d0642fc89943d833a64a167f8c3deef0243d",
+  "retitle_changes_within_source_archive": [
+    "README.md",
+    "SHA256SUMS.txt"
+  ],
+  "all_604_lean_files_unchanged_from_previous_distribution": true,
+  "multi_checker_expansion": {
+    "historical_original_archive_manifest": "87/87 PASS",
+    "historical_checker_logs": "6/6 SHA-256 match",
+    "historical_row_coverage": {
+      "lean": 31,
+      "leanchecker-paranoid": 31,
+      "nanoda_bin": 31,
+      "lean4lean": 31,
+      "con-leche": 31,
+      "con-ron": 31
+    },
+    "historical_named_targets": 36,
+    "final_named_targets": 38,
+    "original_audit_wrapper_byte_match": true,
+    "original_export_sha256": "2c0e786b86299ad4ac5d299d699634651b5e58aa16a265a3681e9fd89de6b420",
+    "original_export_bytes": 793655575,
+    "original_export_included": false,
+    "exact_checker_binaries_included": false,
+    "checker_binary_hashes_recovered": 7,
+    "new_runner_python_syntax_and_argv_tests": "PASS",
+    "new_runner_process_IO_and_nonzero_exit_tests": "PASS",
+    "new_six_checker_execution": "PASS_SIX_CHECKERS_36_HISTORICAL_TARGETS_ON_RESTORED_R19",
+    "expanded_38_target_execution": "NOT_RUN"
+  },
+  "reproduction_2026_12_16": {
+    "status": "PASS_SIX_CHECKERS_36_HISTORICAL_TARGETS",
+    "date": "2026-12-16",
+    "source_sha256": "f6e9d14ffa6820bb50053b2596be68feef294daeb8d50405ca19eda3bff630fc",
+    "build_evidence_sha256": "3f38c621084d18b7e642a4693f930bedb62fd5b89e0945dd987ac786254c416c",
+    "supplementary_evidence_sha256": "f0f7ba42706e0fc117938d54294d0f462f58eb6c48f6ab97fa10783b6f20c02d",
+    "replay_export_sha256": "70ccf91935a075c7313881385898d547a576c16e80daa27bc35b67e51d5c58e5",
+    "replay_export_bytes": 793649502,
+    "export_seconds": 531.818,
+    "checker_seconds": {
+      "lean": 473.029,
+      "leanchecker-paranoid": 569.862,
+      "nanoda_bin": 217.217,
+      "lean4lean": 612.786,
+      "con-leche": 359.494,
+      "con-ron": 410.422
+    },
+    "row_coverage": {
+      "lean": 31,
+      "leanchecker-paranoid": 31,
+      "nanoda_bin": 31,
+      "lean4lean": 31,
+      "con-leche": 31,
+      "con-ron": 31
+    },
+    "historical_named_targets": 36,
+    "original_declarations_rechecked": 38,
+    "compiled_modules_authenticated": 603,
+    "expanded_38_target_audit": "NOT_RUN",
+    "raw_export_included": false,
+    "public_distribution_clean_build": "NOT_RUN",
+    "public_URL_test": "NOT_RUN",
+    "human_peer_review": "NOT_CLAIMED"
+  }
+}

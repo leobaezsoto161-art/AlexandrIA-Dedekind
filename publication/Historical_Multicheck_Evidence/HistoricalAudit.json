@@ -1,0 +1,693 @@
+{
+  "description": "Selected historical evidence from the 6 December 2026 six-checker audit. Private recovery material is omitted. This is a transcription of the authenticated report, not a fresh execution.",
+  "original_archive_sha256": "2ec9dfda6f5d40ebaef7f3f17dc659b337b7a3839dcc8f866c70c93667fb1440",
+  "original_manifest_verified_entries": 87,
+  "original_report_sha256": "0905462416a0d1101f495dbb52b65811bb9223bf77d352c86c3311bb091c0697",
+  "original_ledger_sha256": "9a268b43a20e213379585327c845dd574cbbe46de15ae609f8988572c0ea7d72",
+  "lean_toolchain": "leanprover/lean4:v4.36.0",
+  "lean_commit": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+  "original_wrapper_module": "Audit91_Unified",
+  "original_wrapper_sha256": "0609f0186294ce55f7292425b01cfec783b0466e861faee70cff5643b626c694",
+  "original_export_sha256": "2c0e786b86299ad4ac5d299d699634651b5e58aa16a265a3681e9fd89de6b420",
+  "original_export_bytes": 793655575,
+  "export_unchanged": true,
+  "historical_named_targets": [
+    "FinalProof.Citadel73.paperI_theorem_1_1_exact",
+    "FinalProof.Consolidation.paperI_theorem_1_2",
+    "FinalProof.Citadel73R2.paperI_theorem_1_3_complete",
+    "FinalProof.Citadel73.paperI_theorem_1_4_coverage",
+    "FinalProof.Citadel73.paperI_theorem_1_4_numerators",
+    "FinalProof.Citadel75G.paperI_theorem_1_5",
+    "FinalProof.Consolidation.paperI_theorem_1_7",
+    "FinalProof.Newman76T.paperI_theorem_1_8",
+    "FinalProof.Batch90.paperI_theorem_1_9",
+    "FinalProof.Batch85G.paperI_theorem_1_10_analytic",
+    "FinalProof.Batch86.paperI_theorem_1_10_unit",
+    "FinalProof.GaussLemma.gauss_lemma_bounded_denominators",
+    "FinalProof.LogRademacher57B.paper1_theorem_1_12",
+    "FinalProof.LogRademacher57B.fixed_log_theorem_1_12",
+    "FinalProof.Consolidation.paperI_lemma_2_1",
+    "FinalProof.Consolidation.paperI_lemma_2_2",
+    "FinalProof.Consolidation59.paperI_lemma_3_1_59",
+    "FinalProof.Citadel64FR2.paperI_lemma_3_2",
+    "FinalProof.Citadel.paperI_theorem_3_3",
+    "FinalProof.Consolidation60.paperI_lemma_4_1_60",
+    "FinalProof.Consolidation.paperI_lemma_4_2",
+    "FinalProof.Test77B.paperI_lemma_5_1_actual_width",
+    "FinalProof.Consolidation58.paper1_lemma_5_2_exact_58",
+    "FinalProof.Test83.paperI_lemma_5_3",
+    "FinalProof.Batch86.paperI_lemma_5_3_shared",
+    "FinalProof.Concordance91C.paperI_theorem_5_4",
+    "FinalProof.Consolidation58.paper1_lemma_5_5_58",
+    "FinalProof.ExternalBridge.paperI_theorem_5_6",
+    "FinalProof.Lemma59Exact57C.paper1_lemma_5_9",
+    "FinalProof.phi_transpose_clean_14",
+    "FinalProof.Consolidation58.paper1_lemma_5_11_shared_58",
+    "FinalProof.Consolidation58.paper1_lemma_5_12_shared_58",
+    "FinalProof.SquareClosure63.paperI_theorem_5_13",
+    "FinalProof.Test79BR1.paperI_proposition_A_1",
+    "FinalProof.Citadel74R1.paperI_theorem_1_6",
+    "FinalProof.FinalAudit91.paperI_theorem_5_4_manuscript_route"
+  ],
+  "export_targets": [
+    "FinalProof.Citadel73.paperI_theorem_1_1_exact",
+    "FinalProof.Consolidation.paperI_theorem_1_2",
+    "FinalProof.Citadel73R2.paperI_theorem_1_3_complete",
+    "FinalProof.Citadel73.paperI_theorem_1_4_coverage",
+    "FinalProof.Citadel73.paperI_theorem_1_4_numerators",
+    "FinalProof.Citadel75G.paperI_theorem_1_5",
+    "FinalProof.Consolidation.paperI_theorem_1_7",
+    "FinalProof.Newman76T.paperI_theorem_1_8",
+    "FinalProof.Batch90.paperI_theorem_1_9",
+    "FinalProof.Batch85G.paperI_theorem_1_10_analytic",
+    "FinalProof.Batch86.paperI_theorem_1_10_unit",
+    "FinalProof.GaussLemma.gauss_lemma_bounded_denominators",
+    "FinalProof.LogRademacher57B.paper1_theorem_1_12",
+    "FinalProof.LogRademacher57B.fixed_log_theorem_1_12",
+    "FinalProof.Consolidation.paperI_lemma_2_1",
+    "FinalProof.Consolidation.paperI_lemma_2_2",
+    "FinalProof.Consolidation59.paperI_lemma_3_1_59",
+    "FinalProof.Citadel64FR2.paperI_lemma_3_2",
+    "FinalProof.Citadel.paperI_theorem_3_3",
+    "FinalProof.Consolidation60.paperI_lemma_4_1_60",
+    "FinalProof.Consolidation.paperI_lemma_4_2",
+    "FinalProof.Test77B.paperI_lemma_5_1_actual_width",
+    "FinalProof.Consolidation58.paper1_lemma_5_2_exact_58",
+    "FinalProof.Test83.paperI_lemma_5_3",
+    "FinalProof.Batch86.paperI_lemma_5_3_shared",
+    "FinalProof.Concordance91C.paperI_theorem_5_4",
+    "FinalProof.Consolidation58.paper1_lemma_5_5_58",
+    "FinalProof.ExternalBridge.paperI_theorem_5_6",
+    "FinalProof.Lemma59Exact57C.paper1_lemma_5_9",
+    "FinalProof.phi_transpose_clean_14",
+    "FinalProof.Consolidation58.paper1_lemma_5_11_shared_58",
+    "FinalProof.Consolidation58.paper1_lemma_5_12_shared_58",
+    "FinalProof.SquareClosure63.paperI_theorem_5_13",
+    "FinalProof.Test79BR1.paperI_proposition_A_1",
+    "FinalProof.Citadel74R1.paperI_theorem_1_6",
+    "FinalProof.FinalAudit91.paperI_theorem_5_4_manuscript_route",
+    "Classical.choice",
+    "Quot.sound",
+    "propext",
+    "Nat.add",
+    "Nat.sub",
+    "Nat.mul",
+    "Nat.pow",
+    "Nat.gcd",
+    "Nat.div",
+    "Nat.mod",
+    "Nat.beq",
+    "Nat.ble",
+    "Nat.land",
+    "Nat.lor",
+    "Nat.xor",
+    "Nat.shiftLeft",
+    "Nat.shiftRight",
+    "String.ofList",
+    "Char.ofNat",
+    "List",
+    "eagerReduce",
+    "Nat",
+    "String",
+    "String.mk",
+    "optParam",
+    "autoParam",
+    "outParam",
+    "Quot",
+    "Quot.mk",
+    "Quot.lift",
+    "Quot.ind"
+  ],
+  "exporter_sha256": "8298d4412a1f8986b5dbfd1d9925211778d8d320fc47b72040c8fdfdd5b603d5",
+  "checker_receipts": {
+    "lean": {
+      "status": "PASS",
+      "exit": 0,
+      "seconds": 484.593,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "binary_sha256": "2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798",
+      "export_sha256": "2c0e786b86299ad4ac5d299d699634651b5e58aa16a265a3681e9fd89de6b420",
+      "binary": "leanchecker",
+      "log": "lean.log",
+      "argv_template": [
+        "leanchecker",
+        "--silent",
+        "--from-export",
+        "<EXPORT>"
+      ]
+    },
+    "leanchecker-paranoid": {
+      "status": "PASS",
+      "exit": 0,
+      "seconds": 586.257,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "binary_sha256": "cd9a6ddb5fbf8f649c789dc905236e1ddee9fb32a323c141a4e63478f72e47b6",
+      "export_sha256": "2c0e786b86299ad4ac5d299d699634651b5e58aa16a265a3681e9fd89de6b420",
+      "binary": "leanchecker-paranoid",
+      "log": "leanchecker-paranoid.log",
+      "argv_template": [
+        "leanchecker-paranoid",
+        "--silent",
+        "--from-export",
+        "<EXPORT>"
+      ]
+    },
+    "nanoda_bin": {
+      "status": "PASS",
+      "exit": 0,
+      "seconds": 237.707,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "binary_sha256": "8241c5e6baa29490aa118d382f97961b208ae730fdb96545c2abed74c9ece5a8",
+      "export_sha256": "2c0e786b86299ad4ac5d299d699634651b5e58aa16a265a3681e9fd89de6b420",
+      "binary": "nanoda_bin",
+      "log": "nanoda_bin.log",
+      "argv_template": [
+        "nanoda_bin",
+        "<NANODA_CONFIG>"
+      ]
+    },
+    "lean4lean": {
+      "status": "PASS",
+      "exit": 0,
+      "seconds": 702.052,
+      "log_sha256": "5c5c8de753f09ef75b0add0c0c19df921f43f90bfa27e0bd968d8625f410c115",
+      "binary_sha256": "baaec030a70c78562ced2c75866ab0d2410e81ce680b835179ed16570ad5ef97",
+      "export_sha256": "2c0e786b86299ad4ac5d299d699634651b5e58aa16a265a3681e9fd89de6b420",
+      "binary": "lean4lean",
+      "log": "lean4lean.log",
+      "argv_template": [
+        "lean4lean",
+        "--import",
+        "<EXPORT>"
+      ]
+    },
+    "con-leche": {
+      "status": "PASS",
+      "exit": 0,
+      "seconds": 358.281,
+      "log_sha256": "9c04348168e3bfd8776a516bfa0770e3f1e8566f5aa9cae8b1bab00ad8b3e7e1",
+      "binary_sha256": "a6380d68b4fb364189821dd4692569c11536de0a1e3aaefea06028c0d67bb193",
+      "export_sha256": "2c0e786b86299ad4ac5d299d699634651b5e58aa16a265a3681e9fd89de6b420",
+      "binary": "con-leche",
+      "log": "con-leche.log",
+      "argv_template": [
+        "con-leche",
+        "<EXPORT>"
+      ]
+    },
+    "con-ron": {
+      "status": "PASS",
+      "exit": 0,
+      "seconds": 425.778,
+      "log_sha256": "a320a1678b42f7df861ddee0a3052827338333186b132600dfcd78de2b46b65e",
+      "binary_sha256": "4e5616d94374cae37324dad2594f6230c2bb2297240249fc78ff508f3bc5acef",
+      "export_sha256": "2c0e786b86299ad4ac5d299d699634651b5e58aa16a265a3681e9fd89de6b420",
+      "binary": "con-ron",
+      "log": "con-ron.log",
+      "argv_template": [
+        "con-ron",
+        "<EXPORT>"
+      ]
+    }
+  },
+  "row_coverage": {
+    "lean": 31,
+    "leanchecker-paranoid": 31,
+    "nanoda_bin": 31,
+    "lean4lean": 31,
+    "con-leche": 31,
+    "con-ron": 31
+  },
+  "rows": [
+    {
+      "result": "1.1",
+      "declarations": [
+        "FinalProof.Citadel73.paperI_theorem_1_1_exact"
+      ],
+      "checker_results": {
+        "lean": "PASS",
+        "leanchecker-paranoid": "PASS",
+        "nanoda_bin": "PASS",
+        "lean4lean": "PASS",
+        "con-leche": "PASS",
+        "con-ron": "PASS"
+      }
+    },
+    {
+      "result": "1.2",
+      "declarations": [
+        "FinalProof.Consolidation.paperI_theorem_1_2"
+      ],
+      "checker_results": {
+        "lean": "PASS",
+        "leanchecker-paranoid": "PASS",
+        "nanoda_bin": "PASS",
+        "lean4lean": "PASS",
+        "con-leche": "PASS",
+        "con-ron": "PASS"
+      }
+    },
+    {
+      "result": "1.3",
+      "declarations": [
+        "FinalProof.Citadel73R2.paperI_theorem_1_3_complete"
+      ],
+      "checker_results": {
+        "lean": "PASS",
+        "leanchecker-paranoid": "PASS",
+        "nanoda_bin": "PASS",
+        "lean4lean": "PASS",
+        "con-leche": "PASS",
+        "con-ron": "PASS"
+      }
+    },
+    {
+      "result": "1.4",
+      "declarations": [
+        "FinalProof.Citadel73.paperI_theorem_1_4_coverage",
+        "FinalProof.Citadel73.paperI_theorem_1_4_numerators"
+      ],
+      "checker_results": {
+        "lean": "PASS",
+        "leanchecker-paranoid": "PASS",
+        "nanoda_bin": "PASS",
+        "lean4lean": "PASS",
+        "con-leche": "PASS",
+        "con-ron": "PASS"
+      }
+    },
+    {
+      "result": "1.5",
+      "declarations": [
+        "FinalProof.Citadel75G.paperI_theorem_1_5"
+      ],
+      "checker_results": {
+        "lean": "PASS",
+        "leanchecker-paranoid": "PASS",
+        "nanoda_bin": "PASS",
+        "lean4lean": "PASS",
+        "con-leche": "PASS",
+        "con-ron": "PASS"
+      }
+    },
+    {
+      "result": "1.6",
+      "declarations": [
+        "FinalProof.Citadel74R1.paperI_theorem_1_6"
+      ],
+      "checker_results": {
+        "lean": "PASS",
+        "leanchecker-paranoid": "PASS",
+        "nanoda_bin": "PASS",
+        "lean4lean": "PASS",
+        "con-leche": "PASS",
+        "con-ron": "PASS"
+      }
+    },
+    {
+      "result": "1.7",
+      "declarations": [
+        "FinalProof.Consolidation.paperI_theorem_1_7"
+      ],
+      "checker_results": {
+        "lean": "PASS",
+        "leanchecker-paranoid": "PASS",
+        "nanoda_bin": "PASS",
+        "lean4lean": "PASS",
+        "con-leche": "PASS",
+        "con-ron": "PASS"
+      }
+    },
+    {
+      "result": "1.8",
+      "declarations": [
+        "FinalProof.Newman76T.paperI_theorem_1_8"
+      ],
+      "checker_results": {
+        "lean": "PASS",
+        "leanchecker-paranoid": "PASS",
+        "nanoda_bin": "PASS",
+        "lean4lean": "PASS",
+        "con-leche": "PASS",
+        "con-ron": "PASS"
+      }
+    },
+    {
+      "result": "1.9",
+      "declarations": [
+        "FinalProof.Batch90.paperI_theorem_1_9"
+      ],
+      "checker_results": {
+        "lean": "PASS",
+        "leanchecker-paranoid": "PASS",
+        "nanoda_bin": "PASS",
+        "lean4lean": "PASS",
+        "con-leche": "PASS",
+        "con-ron": "PASS"
+      }
+    },
+    {
+      "result": "1.10",
+      "declarations": [
+        "FinalProof.Batch85G.paperI_theorem_1_10_analytic",
+        "FinalProof.Batch86.paperI_theorem_1_10_unit"
+      ],
+      "checker_results": {
+        "lean": "PASS",
+        "leanchecker-paranoid": "PASS",
+        "nanoda_bin": "PASS",
+        "lean4lean": "PASS",
+        "con-leche": "PASS",
+        "con-ron": "PASS"
+      }
+    },
+    {
+      "result": "1.11",
+      "declarations": [
+        "FinalProof.GaussLemma.gauss_lemma_bounded_denominators"
+      ],
+      "checker_results": {
+        "lean": "PASS",
+        "leanchecker-paranoid": "PASS",
+        "nanoda_bin": "PASS",
+        "lean4lean": "PASS",
+        "con-leche": "PASS",
+        "con-ron": "PASS"
+      }
+    },
+    {
+      "result": "1.12",
+      "declarations": [
+        "FinalProof.LogRademacher57B.paper1_theorem_1_12",
+        "FinalProof.LogRademacher57B.fixed_log_theorem_1_12"
+      ],
+      "checker_results": {
+        "lean": "PASS",
+        "leanchecker-paranoid": "PASS",
+        "nanoda_bin": "PASS",
+        "lean4lean": "PASS",
+        "con-leche": "PASS",
+        "con-ron": "PASS"
+      }
+    },
+    {
+      "result": "2.1",
+      "declarations": [
+        "FinalProof.Consolidation.paperI_lemma_2_1"
+      ],
+      "checker_results": {
+        "lean": "PASS",
+        "leanchecker-paranoid": "PASS",
+        "nanoda_bin": "PASS",
+        "lean4lean": "PASS",
+        "con-leche": "PASS",
+        "con-ron": "PASS"
+      }
+    },
+    {
+      "result": "2.2",
+      "declarations": [
+        "FinalProof.Consolidation.paperI_lemma_2_2"
+      ],
+      "checker_results": {
+        "lean": "PASS",
+        "leanchecker-paranoid": "PASS",
+        "nanoda_bin": "PASS",
+        "lean4lean": "PASS",
+        "con-leche": "PASS",
+        "con-ron": "PASS"
+      }
+    },
+    {
+      "result": "3.1",
+      "declarations": [
+        "FinalProof.Consolidation59.paperI_lemma_3_1_59"
+      ],
+      "checker_results": {
+        "lean": "PASS",
+        "leanchecker-paranoid": "PASS",
+        "nanoda_bin": "PASS",
+        "lean4lean": "PASS",
+        "con-leche": "PASS",
+        "con-ron": "PASS"
+      }
+    },
+    {
+      "result": "3.2",
+      "declarations": [
+        "FinalProof.Citadel64FR2.paperI_lemma_3_2"
+      ],
+      "checker_results": {
+        "lean": "PASS",
+        "leanchecker-paranoid": "PASS",
+        "nanoda_bin": "PASS",
+        "lean4lean": "PASS",
+        "con-leche": "PASS",
+        "con-ron": "PASS"
+      }
+    },
+    {
+      "result": "3.3",
+      "declarations": [
+        "FinalProof.Citadel.paperI_theorem_3_3"
+      ],
+      "checker_results": {
+        "lean": "PASS",
+        "leanchecker-paranoid": "PASS",
+        "nanoda_bin": "PASS",
+        "lean4lean": "PASS",
+        "con-leche": "PASS",
+        "con-ron": "PASS"
+      }
+    },
+    {
+      "result": "4.1",
+      "declarations": [
+        "FinalProof.Consolidation60.paperI_lemma_4_1_60"
+      ],
+      "checker_results": {
+        "lean": "PASS",
+        "leanchecker-paranoid": "PASS",
+        "nanoda_bin": "PASS",
+        "lean4lean": "PASS",
+        "con-leche": "PASS",
+        "con-ron": "PASS"
+      }
+    },
+    {
+      "result": "4.2",
+      "declarations": [
+        "FinalProof.Consolidation.paperI_lemma_4_2"
+      ],
+      "checker_results": {
+        "lean": "PASS",
+        "leanchecker-paranoid": "PASS",
+        "nanoda_bin": "PASS",
+        "lean4lean": "PASS",
+        "con-leche": "PASS",
+        "con-ron": "PASS"
+      }
+    },
+    {
+      "result": "5.1",
+      "declarations": [
+        "FinalProof.Test77B.paperI_lemma_5_1_actual_width"
+      ],
+      "checker_results": {
+        "lean": "PASS",
+        "leanchecker-paranoid": "PASS",
+        "nanoda_bin": "PASS",
+        "lean4lean": "PASS",
+        "con-leche": "PASS",
+        "con-ron": "PASS"
+      }
+    },
+    {
+      "result": "5.2",
+      "declarations": [
+        "FinalProof.Consolidation58.paper1_lemma_5_2_exact_58"
+      ],
+      "checker_results": {
+        "lean": "PASS",
+        "leanchecker-paranoid": "PASS",
+        "nanoda_bin": "PASS",
+        "lean4lean": "PASS",
+        "con-leche": "PASS",
+        "con-ron": "PASS"
+      }
+    },
+    {
+      "result": "5.3",
+      "declarations": [
+        "FinalProof.Test83.paperI_lemma_5_3",
+        "FinalProof.Batch86.paperI_lemma_5_3_shared"
+      ],
+      "checker_results": {
+        "lean": "PASS",
+        "leanchecker-paranoid": "PASS",
+        "nanoda_bin": "PASS",
+        "lean4lean": "PASS",
+        "con-leche": "PASS",
+        "con-ron": "PASS"
+      }
+    },
+    {
+      "result": "5.4",
+      "declarations": [
+        "FinalProof.Concordance91C.paperI_theorem_5_4"
+      ],
+      "checker_results": {
+        "lean": "PASS",
+        "leanchecker-paranoid": "PASS",
+        "nanoda_bin": "PASS",
+        "lean4lean": "PASS",
+        "con-leche": "PASS",
+        "con-ron": "PASS"
+      }
+    },
+    {
+      "result": "5.5",
+      "declarations": [
+        "FinalProof.Consolidation58.paper1_lemma_5_5_58"
+      ],
+      "checker_results": {
+        "lean": "PASS",
+        "leanchecker-paranoid": "PASS",
+        "nanoda_bin": "PASS",
+        "lean4lean": "PASS",
+        "con-leche": "PASS",
+        "con-ron": "PASS"
+      }
+    },
+    {
+      "result": "5.6",
+      "declarations": [
+        "FinalProof.ExternalBridge.paperI_theorem_5_6"
+      ],
+      "checker_results": {
+        "lean": "PASS",
+        "leanchecker-paranoid": "PASS",
+        "nanoda_bin": "PASS",
+        "lean4lean": "PASS",
+        "con-leche": "PASS",
+        "con-ron": "PASS"
+      }
+    },
+    {
+      "result": "5.9",
+      "declarations": [
+        "FinalProof.Lemma59Exact57C.paper1_lemma_5_9"
+      ],
+      "checker_results": {
+        "lean": "PASS",
+        "leanchecker-paranoid": "PASS",
+        "nanoda_bin": "PASS",
+        "lean4lean": "PASS",
+        "con-leche": "PASS",
+        "con-ron": "PASS"
+      }
+    },
+    {
+      "result": "5.10",
+      "declarations": [
+        "FinalProof.phi_transpose_clean_14"
+      ],
+      "checker_results": {
+        "lean": "PASS",
+        "leanchecker-paranoid": "PASS",
+        "nanoda_bin": "PASS",
+        "lean4lean": "PASS",
+        "con-leche": "PASS",
+        "con-ron": "PASS"
+      }
+    },
+    {
+      "result": "5.11",
+      "declarations": [
+        "FinalProof.Consolidation58.paper1_lemma_5_11_shared_58"
+      ],
+      "checker_results": {
+        "lean": "PASS",
+        "leanchecker-paranoid": "PASS",
+        "nanoda_bin": "PASS",
+        "lean4lean": "PASS",
+        "con-leche": "PASS",
+        "con-ron": "PASS"
+      }
+    },
+    {
+      "result": "5.12",
+      "declarations": [
+        "FinalProof.Consolidation58.paper1_lemma_5_12_shared_58"
+      ],
+      "checker_results": {
+        "lean": "PASS",
+        "leanchecker-paranoid": "PASS",
+        "nanoda_bin": "PASS",
+        "lean4lean": "PASS",
+        "con-leche": "PASS",
+        "con-ron": "PASS"
+      }
+    },
+    {
+      "result": "5.13",
+      "declarations": [
+        "FinalProof.SquareClosure63.paperI_theorem_5_13"
+      ],
+      "checker_results": {
+        "lean": "PASS",
+        "leanchecker-paranoid": "PASS",
+        "nanoda_bin": "PASS",
+        "lean4lean": "PASS",
+        "con-leche": "PASS",
+        "con-ron": "PASS"
+      }
+    },
+    {
+      "result": "A.1",
+      "declarations": [
+        "FinalProof.Test79BR1.paperI_proposition_A_1"
+      ],
+      "checker_results": {
+        "lean": "PASS",
+        "leanchecker-paranoid": "PASS",
+        "nanoda_bin": "PASS",
+        "lean4lean": "PASS",
+        "con-leche": "PASS",
+        "con-ron": "PASS"
+      }
+    }
+  ],
+  "limitations": [
+    "Direct checker execution, not a sandboxed Lake comparator.",
+    "No separate trusted challenge export.",
+    "Historical export bytes and executable files are not bundled.",
+    "These are reported historical exit statuses, not new checker executions."
+  ],
+  "supplementary_route": {
+    "result": "5.4",
+    "declaration": "FinalProof.FinalAudit91.paperI_theorem_5_4_manuscript_route",
+    "checker_results": {
+      "lean": "PASS",
+      "leanchecker-paranoid": "PASS",
+      "nanoda_bin": "PASS",
+      "lean4lean": "PASS",
+      "con-leche": "PASS",
+      "con-ron": "PASS"
+    }
+  },
+  "nanoda_configuration": {
+    "use_stdin": false,
+    "export_file_path": "<EXPORT>",
+    "permitted_axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "unpermitted_axiom_hard_error": true,
+    "num_threads": 2,
+    "nat_extension": true,
+    "string_extension": true
+  },
+  "original_endpoint_log_sha256": "645066e6d8c684e3e1d2919808f60dd542a6b644c8f489f3ec83599269032970"
+}

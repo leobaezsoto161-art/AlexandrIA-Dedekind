@@ -1,0 +1,832 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[margin=29mm,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,amsfonts,amsthm,mathtools}
+\usepackage{mathrsfs}
+\usepackage{enumitem}
+\usepackage{booktabs,longtable,array}
+\usepackage{fancyhdr}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage{bookmark}
+\usepackage{csquotes}
+\definecolor{Midnight}{HTML}{182536}
+\definecolor{Muted}{HTML}{566476}
+\hypersetup{
+ pdftitle={Modular Units and Rademacher Weights: A Formally Verified Proof of Kural's and Girstmair's Conjectures},
+ pdfauthor={Marlon Soto},
+ pdfsubject={Dedekind-sum numerator coverage and Lean formalization -- revised manuscript},
+ pdfkeywords={Dedekind sums, Rademacher symbol, eta quotient, Kural, Girstmair, modular units, formal verification}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.45em}
+\setlist{nosep,topsep=3pt}
+\setcounter{tocdepth}{1}
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\HH}{\mathbb H}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\LL}{\Lambda}
+\newcommand{\GG}{\Gamma}
+\newcommand{\Gzero}[1]{\Gamma_0(#1)}
+\newcommand{\Mtw}{\mathrm{SL}_2(\ZZ)}
+\newcommand{\dd}{\mathop{}\!\mathrm{d}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\vTwo}{v_2}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\textcolor{Muted}{Modular Units and Rademacher Weights}}
+\fancyhead[R]{\footnotesize\textcolor{Muted}{15 December 2026}}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\begin{document}
+\begin{center}
+{\Large\bfseries\color{Midnight} Modular Units and Rademacher Weights:\\[3pt] A Formally Verified Proof of Kural's and Girstmair's Conjectures\par}
+\vspace{0.8em}
+{\large Marlon Soto\par}
+{\small Independent researcher\par}
+\vspace{0.4em}
+{\normalsize\bfseries 15 December 2026\par}
+
+\end{center}
+\vspace{0.5em}
+\begin{abstract}
+Let $S(a,b)=12s(a,b)$ be the normalized Dedekind sum. We prove the auxiliary residue-coverage conjecture introduced by Kural, which implies Girstmair's conjectured classification of the reduced rational values of $S(a,b)$. For odd nonsquare parameters, we combine an explicit power-of-two Rademacher weight with a parity witness derived from Meyer's inversion formula, Zolotarev's lemma, quadratic reciprocity, and Dirichlet's theorem. The remaining odd-square case is addressed by a character of $\Gzero{m^4}$ associated with the analytic square root of $\eta(m^4z)/\eta(z)$. We establish nontriviality by two complementary arguments: the generalized-eta integrality criterion of Curc\'o-Iranzo, and the bounded-denominator theorem for congruence modular units of Kubert--Lang in the form recorded by Streng. A scaled-adjoint construction converts a negative character value into a positive unimodular matrix of weight $2$ modulo $4$. Together with established denominator cases, these constructions yield the auxiliary label equality and, through Kural's transfer theorem, the predicted range of normalized Dedekind-sum numerators. All 31 numbered results have corresponding formal statements in Lean~4 with Mathlib, listed
+in Appendix~\ref{app:correspondence}. The complete source collection has been rebuilt from
+scratch in an environment containing no previously built project objects, and all 38
+corresponding declarations were re-checked for statement signature and axiom dependencies.
+A proof export covering these results was also accepted by six proof checkers from four
+implementation families (Section~\ref{sec:formalization}).
+\end{abstract}
+\textbf{Keywords.} Dedekind sums; Girstmair conjecture; Kural labels; Rademacher symbol; eta quotients; modular units; congruence subgroups; quadratic characters.\\
+\textbf{2020 MSC.} Primary 11F20; secondary 11F03, 11A15, 68V20.
+\begingroup
+\makeatletter
+\renewcommand*{\l@section}{\@dottedtocline{1}{0em}{1.5em}}
+\makeatother
+\small
+\tableofcontents
+\endgroup
+\clearpage
+
+\section{The statement and the cited external results}
+For coprime integers $a,b$ with $b>0$, set
+\begin{equation}\label{eq:dedekind-def}
+s(a,b)=\sum_{r=1}^{b-1}\left(\!\left(\frac rb\right)\!\right)
+ \left(\!\left(\frac{ar}{b}\right)\!\right),\qquad S(a,b)=12s(a,b),
+\end{equation}
+where $((x))=x-\lfloor x\rfloor-\tfrac12$ for nonintegral $x$ and $((x))=0$ for integral $x$. Set $s(a,1)=0$.
+
+\paragraph{Girstmair's conjecture.}
+For $q\ge2$ and $k\in\ZZ$ with $\gcd(k,q)=1$, Girstmair \cite{Girstmair} conjectured that $k/q$ occurs as $S(a,b)$ for coprime integers $a,b$ with $b>0$ exactly when the following restrictions hold:
+\begin{enumerate}[label=(\alph*)]
+\item If $3\nmid q$, then $3\mid k$.
+\item If $q$ is odd, then
+\[
+ k\equiv\begin{cases}
+ 2\pmod4,&q\equiv3\pmod4,\\
+ 0\pmod8,&q\text{ is a perfect square},\\
+ 0\pmod4,&\text{otherwise}.
+ \end{cases}
+\]
+\end{enumerate}
+Girstmair established necessity; the sufficiency assertion follows here from the auxiliary equality via Theorem~\ref{thm:kural}.
+
+\begin{theorem}[Universal auxiliary coverage]\label{thm:universal}
+For every integer $q\ge2$, Kural's auxiliary label set $\LL_q$ equals his predicted subgroup $\GG_q$ of $\ZZ/(q^2-1)\ZZ$. Consequently the necessary congruence conditions given by Girstmair for the numerator of every normalized Dedekind-sum value $S(a,b)=k/q$ are sufficient.
+\end{theorem}
+\emph{The equality in Theorem~\ref{thm:universal} is the assertion to be proved, not an assumption.} Its proof is assembled in Section~\ref{sec:assembly}, after the requisite cases have been established.
+
+The argument treats odd nonsquare and odd-square parameters separately and uses established results for the remaining cases. We collect the external identities and theorems used below.
+
+\begin{theorem}[Dedekind reciprocity; classical, e.g. \cite{Kural}]\label{thm:reciprocity}
+For coprime positive integers $a,b$,
+\begin{equation}\label{eq:reciprocity}
+12s(a,b)+12s(b,a)=\frac ab+\frac ba+\frac1{ab}-3.
+\end{equation}
+Moreover, $s(a,b)$ is periodic in $a$ modulo $b$, satisfies $s(a^{-1},b)=s(a,b)$ for $\gcd(a,b)=1$, and is odd under $a\mapsto-a$.
+\end{theorem}
+
+\begin{theorem}[Kural's label and transfer results; \cite{Kural}]\label{thm:kural}
+For $q\ge2$, put $Q=q^2-1$ and
+\begin{equation}\label{eq:lambda}
+\LL_q=\left\{\frac{Qa}{t}-qS(aq,t)\pmod Q:\ t>0,\ t\mid a^2+1,\ \gcd(aq,t)=1\right\}.
+\end{equation}
+The integer representatives are obtained from the lift
+\begin{equation}\label{eq:kural-lift}
+\lambda(a,t,t^*)=\frac{Qa}{t}-Qat^*-qS(aq,t),\qquad tt^*\equiv1\pmod q.
+\end{equation}
+Define
+\begin{equation}\label{eq:gamma}
+\GG_q=\begin{cases}24\ZZ/Q\ZZ,&q\text{ a perfect square},\\12\ZZ/Q\ZZ,&q\text{ not a perfect square}.
+\end{cases}
+\end{equation}
+Then $\LL_q\subseteq\GG_q$; if $\LL_q=\GG_q$, the proposed congruence characterization of normalized Dedekind-sum numerators holds at reduced denominator $q$.
+\end{theorem}
+
+\begin{theorem}[Previously established denominator cases; \cite{Kural}]\label{thm:known-cases}
+Kural's auxiliary equality (and hence the numerator conjecture) holds for even $q$, for square $q$ divisible by $3$ or $5$, and for $2\le q\le200$.
+\end{theorem}
+
+\begin{theorem}[Meyer's inversion identity and Zolotarev's lemma; \cite{Tsukerman}]\label{thm:meyer}
+For $\gcd(u,r)=1$ and $r>0$, let $I(u,r)$ denote the number of inversions of the permutation $x\mapsto ux\pmod r$ on $\{1,\dots,r-1\}$. Then
+\begin{equation}\label{eq:meyer}
+I(u,r)=-3r\,s(u,r)+\frac{(r-1)(r-2)}4.
+\end{equation}
+For an odd prime $r$, the permutation sign equals the Legendre symbol:
+\begin{equation}\label{eq:zolotarev}(-1)^{I(u,r)}=\left(\frac ur\right).
+\end{equation}
+\end{theorem}
+
+\begin{theorem}[Dirichlet and quadratic reciprocity; classical]\label{thm:dirichlet}
+Every invertible residue class modulo a positive integer contains infinitely many primes. For distinct odd primes $p,r$,
+\begin{equation}\label{eq:quad-recip}
+\left(\frac pr\right)\left(\frac rp\right)=(-1)^{\frac{p-1}{2}\frac{r-1}{2}}.
+\end{equation}
+For odd composite arguments, the corresponding quadratic reciprocity law holds for the Jacobi symbol. If $q>1$ is an odd nonsquare, the Jacobi character $(\cdot/q)$ is nontrivial on $(\ZZ/q\ZZ)^\times$.
+\end{theorem}
+
+\noindent\textbf{Rademacher convention used throughout.} To avoid an ambiguity of domain, define $\Phi$ for \emph{every} integral unimodular matrix $A=\left(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\right)$ with $c>0$, without any sign restrictions on $a,b,d$, by
+\begin{equation}\label{eq:phi-signed}
+\Phi(A):=\frac{a+d}{c}-12s(d,c),\qquad \Psi(A):=\Phi(A)-3.
+\end{equation}
+All appearances of $\Phi$ below have positive lower-left entry; no extension to $c=0$ or $c<0$ is needed. The additivity identity for $\Psi$ is asserted only for the strictly positive semigroup in Theorem~\ref{thm:cocycle}. This convention does not change that theorem's hypotheses or conclusion.
+
+\begin{theorem}[Rademacher cocycle in the positive sector; \cite{KirbyMelvin}]\label{thm:cocycle}
+For strictly positive $X,Y\in\Mtw$, using $\Phi$ and $\Psi$ from \eqref{eq:phi-signed},
+\begin{equation}\label{eq:positive-cocycle}
+\Phi(XY)=\Phi(X)+\Phi(Y)-3,\qquad \Psi(XY)=\Psi(X)+\Psi(Y).
+\end{equation}
+\end{theorem}
+
+\begin{theorem}[Newman's eta-quotient criterion; \cite{Savitt}]\label{thm:newman}
+Let $N>1$ and $F(z)=\prod_{\delta\mid N}\eta(\delta z)^{r_\delta}$ with $r_\delta\in\ZZ$, total weight $k=\tfrac12\sum r_\delta\in\ZZ$. If
+\begin{equation}\label{eq:newman}
+\sum_{\delta\mid N}\delta r_\delta\equiv\sum_{\delta\mid N}\frac N\delta r_\delta\equiv0\pmod{24},
+\end{equation}
+then $F$ is a weakly holomorphic modular form of weight $k$ on $\Gamma_1(N)$. On $\Gzero N$ its character is the quadratic character determined by $(-1)^k\prod_\delta \delta^{r_\delta}$. In particular, if $k=0$ and that product is a rational square, $F$ is a meromorphic modular function invariant under $\Gzero N$.
+\end{theorem}
+
+\begin{theorem}[Generalized eta-quotient modularity criterion; Curc\'o-Iranzo, Proposition 3.9, \cite{Curco}]\label{thm:curco}
+Let $N>1$ and $r_\delta\in\QQ$ for every divisor $\delta\mid N$. Interpret $G_r(z)=\prod_{\delta\mid N}\eta(\delta z)^{r_\delta}$ using the canonical holomorphic logarithms of $\eta(\delta z)$ on $\HH$. Then $G_r$ defines a meromorphic modular function on $X_0(N)_\CC$ if and only if all the following hold:
+\begin{enumerate}[label=(\roman*)]
+\item $r_\delta\in\ZZ$ for every $\delta\mid N$;
+\item $\sum_{\delta\mid N}\delta r_\delta\equiv0\pmod{24}$;
+\item $\sum_{\delta\mid N}(N/\delta)r_\delta\equiv0\pmod{24}$;
+\item $\sum_{\delta\mid N}r_\delta=0$;
+\item $\prod_{\delta\mid N}\delta^{r_\delta}\in\QQ^2$.
+\end{enumerate}
+In particular, condition (i) is necessary over $\CC$, not merely a rationality condition on Fourier coefficients.
+\end{theorem}
+
+\begin{theorem}[Bounded denominators of congruence modular units; Kubert--Lang, as stated by Streng Proposition 4.6 of \cite{Streng}]\label{thm:bd}
+Let $F$ be a modular unit for a congruence subgroup. If at a cusp its Fourier expansion belongs to $\QQ((q^{1/M}))$ for some positive integer $M$, then the coefficients of that expansion have bounded denominators: there is a nonzero integer $D$ such that $DF\in\ZZ((q^{1/M}))$.
+\end{theorem}
+
+\begin{theorem}[Gauss lemma for bounded-denominator power series; Streng Corollary 4.5 of \cite{Streng}]\label{thm:gauss}
+Let $A,B\in\QQ[[q]]$ have constant coefficient $1$ and bounded denominators. If $AB\in\ZZ[[q]]$, then $A,B\in\ZZ[[q]]$.
+\end{theorem}
+
+\begin{theorem}[Exact logarithmic eta transformation; classical, e.g. \cite{Atiyah,DLMF}]\label{thm:log-eta}
+Let $\eta$ have its canonical holomorphic logarithm on $\HH$. If $A=\left(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\right)\in\Mtw$ with $c>0$, then, using the principal logarithm on the right-hand half-plane,
+\begin{equation}\label{eq:log-eta}
+\log\eta(Az)-\log\eta(z)=\tfrac12\log\!\left(\frac{cz+d}{i}\right)+\frac{\pi i}{12}\Phi(A).
+\end{equation}
+For the translation $Tz=z+1$ one has $\eta(z+1)=e^{\pi i/12}\eta(z)$.
+\end{theorem}
+
+\section{Integral matrix weights and their Kural labels}
+For each odd $q>1$ let
+\begin{equation}\label{eq:Q-d-H}
+Q=q^2-1,\qquad d=\gcd(q,3)\in\{1,3\},\qquad H_d=\frac{dQ}{12}.
+\end{equation}
+Since $8\mid Q$ and $3\mid dQ$, $H_d$ is an even positive integer. Introduce
+\begin{equation}\label{eq:Fq}
+\FF_q=\left\{M(D,u,t)=\begin{pmatrix}D&u\\q^2u&t\end{pmatrix}:D,u,t>0,\ Dt-q^2u^2=1\right\},
+\end{equation}
+with weights
+\begin{equation}\label{eq:weight}
+W_d(M)=-\frac d{12}\Psi(M).
+\end{equation}
+
+\begin{lemma}[Dedekind bridge and integral label]\label{lem:bridge}
+For every $M(D,u,t)\in\FF_q$,
+\begin{equation}\label{eq:weight-bridge}
+W_d(M)=\frac{uH_d}{t}+d\,s(u,t)\in\ZZ,
+\end{equation}
+and its Kural label at $a=qu$ has representative
+\begin{equation}\label{eq:label-bridge}
+\frac{Qqu}{t}-qS(q^2u,t)=\frac{12q}{d}W_d(M).
+\end{equation}
+\end{lemma}
+\begin{proof}
+The determinant relation shows $\gcd(u,t)=\gcd(q,t)=1$ and $tD\equiv1\pmod q$. It also gives $q^2u^2\equiv-1\pmod t$; hence $q^2u\equiv-u^{-1}\pmod t$ and $S(q^2u,t)=-S(u,t)$ by Theorem~\ref{thm:reciprocity}. Applying reciprocity to $(t,q^2u)$ and using $tD\equiv1\pmod{q^2u}$ yields
+\[
+\Psi(M)=S(q^2u,t)-\frac{Qu}{t}=-S(u,t)-\frac{Qu}{t}.
+\]
+This proves the rational identities \eqref{eq:weight-bridge} and \eqref{eq:label-bridge}. By the classical Rademacher integrality theorem, $\Phi(M)\in\ZZ$, so $\Psi(M)=\Phi(M)-3\in\ZZ$. For the remaining divisibility, choose $t^*=D$ in Kural's lift, since $tD\equiv1\pmod q$. From \eqref{eq:kural-lift},
+\[
+\lambda(qu,t,D)=-q\Psi(M)-QquD.
+\]
+If $d=1$, then $3\nmid q$, $12\mid Q$, and Theorem~\ref{thm:kural} gives $12\mid\lambda$, forcing $12\mid\Psi(M)$ because $\gcd(q,12)=1$. If $d=3$, then $4\mid Q$, $4\mid\lambda$, and $q$ is odd, forcing $4\mid\Psi(M)$. Thus $W_d=-d\Psi/12$ is integral in both cases.
+\end{proof}
+
+\begin{lemma}[Positive palindrome and powers]\label{lem:palindrome}
+For $A,B\in\FF_q$ and $n\ge1$, $AB^nA\in\FF_q$ and $A^n\in\FF_q$; also
+\begin{equation}\label{eq:palindrome}
+W_d(AB^nA)=2W_d(A)+nW_d(B),\qquad W_d(A^n)=nW_d(A).
+\end{equation}
+\end{lemma}
+\begin{proof}
+For $P=\operatorname{diag}(q,1)$, $PMP^{-1}=\left(\begin{smallmatrix}D&qu\\qu&t\end{smallmatrix}\right)$ is symmetric for every $M\in\FF_q$. Thus a palindromic product $AB^nA$ is sent to a symmetric integral matrix, so its off-diagonal entries satisfy the prescribed ratio $q^2:1$. All products have determinant one and strictly positive entries. Powers of a single symmetric matrix remain symmetric. Apply Theorem~\ref{thm:cocycle} to the positive partial products and \eqref{eq:weight}.
+\end{proof}
+
+\section{Odd nonsquares: arithmetic seeds and subgroup coverage}
+\begin{lemma}[Explicit power-of-two seed]\label{lem:seed}
+Let $q>1$ be odd, write $Q=Tk$ with $T=2^v$, $v=\vTwo(Q)\ge3$, and $k$ odd. Put
+\begin{equation}\label{eq:seed}
+u=k+T,\qquad t=\frac{ku+1}{2},\qquad D=2(q^2+T^2).
+\end{equation}
+Then $A=M(D,u,t)\in\FF_q$ and
+\begin{equation}\label{eq:seed-weight}W_d(A)=d\,2^{v-3}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+The identity $(q^2+T^2)(ku+1)=q^2u^2+1$, using $q^2=Tk+1$ and $u=k+T$, gives $Dt-q^2u^2=1$. Since $2t=ku+1$, inversion symmetry and the classical evaluation of $s(2,u)$ yield
+\[
+s(t,u)=s(2,u)=\frac{(u-1)(u-5)}{24u}.
+\]
+By Dedekind reciprocity,
+\[
+12t\,s(u,t)=u+\frac{t^2+1}{u}-3t-\frac{t(u-1)(u-5)}{2u}.
+\]
+Collecting terms over $2u$ gives numerator $2u^2+2t^2+2-tu^2-5t$. Substituting $u=k+T$ and $2t=ku+1$ reduces it to $-uT(t-2)$; this is a polynomial identity in $k,T$ after using $q^2=Tk+1$. Therefore
+\begin{equation}\label{eq:seed-sum}
+t\,s(u,t)=-\frac{T(t-2)}{24}.
+\end{equation}
+With $H_d=dTk/12$, \eqref{eq:weight-bridge} now gives
+\[
+tW_d(A)=d\left(\frac{Tku}{12}-\frac{T(t-2)}{24}\right)=\frac{dTt}{8}.
+\]
+Since $t>0$, $W_d(A)=dT/8=d2^{v-3}$.
+\end{proof}
+
+\begin{lemma}[Jacobi-symbol parity witness]\label{lem:jacobi}
+For every odd nonsquare $q>1$ there is $B\in\FF_q$ with $W_d(B)$ odd.
+\end{lemma}
+\begin{proof}
+Because $(\cdot/q)$ is nontrivial, choose a unit $c\pmod q$ with $\left(\frac cq\right)=-1$. The Chinese remainder theorem and Theorem~\ref{thm:dirichlet} yield an odd prime $r\equiv1\pmod4$, $r\equiv c\pmod q$. Quadratic reciprocity gives $\left(\frac qr\right)=-1$. Choose $a$ with $a^2\equiv-1\pmod r$ and $1\le u<r$ with $qu\equiv a\pmod r$. Set $D=(q^2u^2+1)/r$, so $B=M(D,u,r)\in\FF_q$. Write $F=r\,s(u,r)$. By \eqref{eq:meyer}, with $r=4j+1$,
+\begin{equation}\label{eq:parity}
+3F=j(r-2)-I(u,r)\in\ZZ.
+\end{equation}
+Zolotarev and Euler's criterion give
+\[
+(-1)^{I(u,r)}=\left(\frac ur\right)=\left(\frac ar\right)\left(\frac qr\right),\qquad \left(\frac ar\right)=(-1)^j,
+\]
+whence $(-1)^{3F}=\left(\frac qr\right)=-1$, so $3F$ is odd. If $d=1$, the integrality of $W_1(B)$ from Lemma~\ref{lem:bridge} implies $F=rW_1(B)-uH_1\in\ZZ$, hence $F$ is odd. If $d=3$, $dF=3F$ is odd directly. In either case $rW_d(B)=uH_d+dF$ is odd because $H_d$ is even. Since $r$ is odd, $W_d(B)$ is odd.
+\end{proof}
+
+\begin{theorem}[Odd-nonsquare auxiliary coverage]\label{thm:non-square}
+For every odd nonsquare $q>1$,
+\[\LL_q=\GG_q=12\ZZ/(q^2-1)\ZZ.\]
+\end{theorem}
+\begin{proof}
+Write $H_d=2^eh$ with $e\ge1$ and $h$ odd. Lemma~\ref{lem:seed} gives $A$ of weight $d2^{e-1}$; Lemma~\ref{lem:jacobi} gives $B$ of odd weight $b$. Set $C=AB^hA\in\FF_q$. By \eqref{eq:palindrome},
+\[W_d(C)=d2^e+hb.\]
+The weight is odd because $2^e$ is even and $hb$ is odd. Moreover, $W_d(C)\equiv d2^e\pmod h$. As $h$ is odd, and $\gcd(d,h)=1$ (for $d=3$, $H_3=Q/4\equiv-1\pmod3$), we get $\gcd(W_d(C),h)=1$; oddness also gives $\gcd(W_d(C),2^e)=1$. Hence $\gcd(W_d(C),H_d)=1$. Likewise $\gcd(q/d,H_d)=1$, since $\gcd(q,Q)=1$.
+For every $j\ge1$, Lemmas~\ref{lem:bridge}--\ref{lem:palindrome} supply a genuine Kural label from $C^j\in\FF_q$, equal to
+\[\frac{12q}{d}\,jW_d(C)\pmod Q.\]
+Here $\gcd(12,Q)=12/d$, so $12\ZZ/Q\ZZ$ has exactly $H_d=dQ/12$ elements. The multiplier $(q/d)W_d(C)$ is invertible modulo $H_d$; consequently these labels, for $1\le j\le H_d$, run through every element of $12\ZZ/Q\ZZ$. Thus $\GG_q\subseteq\LL_q$, and Kural's reverse containment gives equality.
+\end{proof}
+
+\section{Odd squares: reduction to a weight of valuation one}
+Let $m>1$ be odd and $\gcd(m,6)=1$. Put $q=m^2$, $N=q^2=m^4$ and
+\[
+H=\frac{N-1}{12},\qquad H_{\mathrm{sq}}=\frac{N-1}{24}=\frac H2.
+\]
+For $M\in\FF_q$, Kural's square-case containment implies $24\mid\Psi(M)$, because $\gcd(q,24)=1$ and $24\mid N-1$. Hence $\widetilde W(M)=W_1(M)/2\in\ZZ$.
+
+\begin{lemma}[Square-case primitive gluing]\label{lem:square-glue}
+If some $B\in\FF_{m^2}$ satisfies $W_1(B)\equiv2\pmod4$, then
+\[\LL_{m^2}=\GG_{m^2}=24\ZZ/(m^4-1)\ZZ.\]
+\end{lemma}
+\begin{proof}
+Let $H_{\mathrm{sq}}=2^eh$ with $h$ odd and $e\ge1$ (indeed $16\mid m^4-1$). The power-of-two seed has $W_1(A)=2^e$, hence $\widetilde W(A)=2^{e-1}$. Our assumption gives $\widetilde W(B)$ odd. For $C=AB^hA$,
+\[
+\widetilde W(C)=2^e+h\widetilde W(B),\qquad \gcd\bigl(\widetilde W(C),H_{\mathrm{sq}}\bigr)=1.
+\]
+The labels from powers $C^j$ are $24qj\widetilde W(C)$ modulo $N-1=24H_{\mathrm{sq}}$. Since $\gcd(q,H_{\mathrm{sq}})=1$, they cover $\GG_{m^2}$. The reverse inclusion is Kural's containment.
+\end{proof}
+
+\begin{lemma}[An elementary square family]\label{lem:easy-square}
+If $m\equiv3$ or $5\pmod8$ and $\gcd(m,6)=1$, there is $B\in\FF_{m^2}$ with $W_1(B)\equiv2\pmod4$.
+\end{lemma}
+\begin{proof}
+Take $u=1$, $t=2$, $D=(m^4+1)/2$. Then $s(1,2)=0$, so $W_1(B)=H/2=(m^4-1)/24$. For the given residues $\vTwo(m^4-1)=4$, while $\vTwo(24)=3$, giving valuation one.
+\end{proof}
+
+\section{The eta-quotient character at fourth-power level}
+We now address the only remaining square roots, $m\equiv1$ or $7\pmod8$, $\gcd(m,30)=1$. For the modular argument we need only $m>1$ odd and $\gcd(m,6)=1$. Let $N=m^4$. In particular,
+\begin{equation}\label{eq:N-cong}
+N\equiv1\pmod{48},\qquad \text{and if }m\equiv\pm1\pmod8,\quad N\equiv1\pmod{96}.
+\end{equation}
+Write
+\begin{equation}\label{eq:Gamma0}
+\Gzero N=\left\{\gamma=\begin{pmatrix}a&b\\Nc&d\end{pmatrix}\in\Mtw\right\}.
+\end{equation}
+For $c>0$, define
+\begin{equation}\label{eq:KN}
+K_N(\gamma)=\begin{pmatrix}a&Nb\\c&d\end{pmatrix},\qquad
+\varphi_N(\gamma)=\Phi(K_N(\gamma))-\Phi(\gamma).
+\end{equation}
+The matrix $K_N(\gamma)$ lies in $\Mtw$; in fact $K_N(\gamma)(Nz)=N\gamma z$.
+
+\begin{lemma}[Modular eta quotient]\label{lem:eta-quotient}
+The function
+\begin{equation}\label{eq:fN}
+f_N(z)=\frac{\eta(Nz)}{\eta(z)}
+\end{equation}
+is an invariant meromorphic modular function on $X_0(N)$.
+\end{lemma}
+\begin{proof}
+In Theorem~\ref{thm:newman}, the only nonzero eta exponents are $r_1=-1$ and $r_N=1$. Their sum is zero; the two modularity sums are $N-1$ and $1-N$, both divisible by $24$. The Nebentypus parameter is $N=m^4$, a square. Consequently $f_N$ is invariant under $\Gzero N$, holomorphic and nonvanishing on $\HH$.
+
+We make the meromorphy at every cusp explicit. Let $A=\left(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\right)\in\Mtw$ be a scaling matrix for a cusp (with $c=0$ allowed) and put
+\[
+\delta=\gcd(N,c),\quad s=\gcd(N,c^2),\quad w=\frac Ns,\quad u=\frac{\delta^2}{s}\in\ZZ_{>0}.
+\]
+Here $s\mid\delta^2$ (as is immediate from prime-power valuations), so $u$ is integral. The width is $w$: indeed the lower-left entry of $AT^rA^{-1}$ is $-c^2r$, and $N\mid c^2r$ first holds for $r=N/\gcd(N,c^2)$. Since $\gcd(Na/\delta,c/\delta)=1$, choose $B\in\Mtw$ with first column $(Na/\delta,c/\delta)^T$. Then
+\[
+B^{-1}\begin{pmatrix}N&0\\0&1\end{pmatrix}A
+=\begin{pmatrix}\delta&\beta\\0&N/\delta\end{pmatrix}
+\qquad(\beta\in\ZZ).
+\]
+The eta transformation law at $A$ and $B$ gives a nonzero constant $C_A$ such that
+\[
+f_N(Az)=C_A\,\frac{\eta\bigl((\delta^2/N)z+\delta\beta/N\bigr)}{\eta(z)}.
+\]
+With $t=e^{2\pi iz/w}$, $\zeta=e^{2\pi i\delta\beta/N}$, and $u=w\delta^2/N$, the eta product yields
+\begin{equation*}\tag{5.4a}\label{eq:cusp-f-explicit}
+f_N(Az)=C_A\,t^{(u-w)/24}
+ \prod_{n\ge1}\frac{1-\zeta^nt^{un}}{1-t^{wn}}.
+\end{equation*}
+The product converges to a holomorphic function nonzero at $t=0$. Moreover $u-w\in24\ZZ$: indeed $\delta$ and $N$ are coprime to $6$, so $\delta^2\equiv N\equiv1\pmod{24}$, and $s$ is invertible modulo $24$. Thus
+\[
+\ord_{A\infty}(f_N)=\frac{u-w}{24}
+=\frac{\gcd(N,c)^2-N}{24\gcd(N,c^2)}\in\ZZ.
+\]
+Hence $f_N$ has a meromorphic extension at every cusp, proving the claim.
+\end{proof}
+
+\begin{lemma}[The square-root character]\label{lem:sqrt-character}
+Let $m>1$ be odd with $\gcd(m,6)=1$ and $N=m^4$. The function
+\begin{equation}\label{eq:gN}
+g_N(z)=\exp\!\left(\frac{\log\eta(Nz)-\log\eta(z)}2\right)
+\end{equation}
+defines a character $\chi_N:\Gzero N\to\{\pm1\}$ by
+\begin{equation}\label{eq:chi}
+g_N(\gamma z)=\chi_N(\gamma)g_N(z).
+\end{equation}
+\end{lemma}
+\begin{proof}
+The upper half-plane is simply connected and $\eta$ never vanishes there, so $g_N$ is holomorphic, nonvanishing, and $g_N^2=f_N$. Because $f_N$ is invariant under $\Gzero N$, the holomorphic quotient $g_N(\gamma z)/g_N(z)$ has square one. It is therefore a constant in $\{\pm1\}$ on the connected upper half-plane. The group-action identity makes these constants a character. The logarithm in \eqref{eq:gN} is fixed throughout; changing it by an additive multiple of $2\pi i$ has no effect on the difference $\log\eta(Nz)-\log\eta(z)$.
+\end{proof}
+
+\begin{lemma}[Descent of an invariant square root]\label{lem:cusp-descent}
+If $\chi_N$ is trivial, then $g_N$ defines a meromorphic modular unit on $X_0(N)_\CC$.
+\end{lemma}
+\begin{proof}
+Assume $\chi_N=1$. Then $g_N$ is invariant under the \emph{actual} $\Gzero N$ action, holomorphic and nowhere zero on $\HH$, so it descends to a holomorphic nowhere-zero function on the open modular curve. We verify separately the extension and compatibility at every cusp.
+
+Fix a cusp representative $A\in\Mtw$, its width $w$, and the parameter $t=e^{2\pi iz/w}$ used above. By the definition of cusp width,
+\[
+A T^w A^{-1}\in\Gzero N,
+\qquad T=\begin{pmatrix}1&1\\0&1\end{pmatrix}.
+\]
+Invariance gives $g_N(A(z+w))=g_N(Az)$. Thus $g_N(Az)$ descends to a single-valued holomorphic nonvanishing function $G_A(t)$ on a punctured disc $0<|t|<\varepsilon$. From Lemma~\ref{lem:eta-quotient} and \eqref{eq:cusp-f-explicit},
+\[
+G_A(t)^2=f_N(Az)=t^k h_A(t),\qquad
+k=\frac{u-w}{24}\in\ZZ,
+\]
+where $h_A$ is holomorphic and $h_A(0)\ne0$. For a small positively oriented circle $|t|=\rho$, the winding number of $G_A^2$ is twice that of $G_A$. But the winding number of $t^kh_A(t)$ is $k$, because $h_A$ is nonvanishing on a sufficiently small disc. Hence $k$ is even.
+
+Put $j=k/2\in\ZZ$. Since $h_A$ has a holomorphic square root $h_{A,0}$ on a sufficiently small simply connected disc, the quotient
+\[
+\frac{G_A(t)}{t^j h_{A,0}(t)}
+\]
+is holomorphic on the punctured disc and has square one. It is constant $+1$ or $-1$. Consequently $G_A(t)=\pm t^j h_{A,0}(t)$, which extends meromorphically to $t=0$.
+
+It remains to check that these local extensions do not depend on the chosen scaling matrix. If $A'$ represents the same $\Gzero N$ cusp orbit, then there are $\gamma\in\Gzero N$, $n\in\ZZ$, and $\epsilon\in\{\pm1\}$ with
+\[
+A'=\gamma A(\epsilon T^n).
+\]
+The associated widths agree; writing $t'=e^{2\pi iz/w}$, the corresponding local coordinates differ by a nonzero root-of-unity rotation $t\mapsto e^{2\pi i n/w}t$ (with the inverse rotation according to the choice of comparison). Invariance under $\gamma$ identifies the two functions on the punctured discs. Multiplication by $-I$ acts trivially on $\HH$ and introduces no sign, since $\chi_N(-I)=1$. Hence the meromorphic germs agree under the induced coordinate changes. The same invariant function therefore descends and extends over every cusp. As it has no zeros or poles on the open modular curve, it is a modular unit.
+\end{proof}
+
+\begin{theorem}[Nontriviality by eta-exponent integrality]\label{thm:eta-nontrivial}
+For every odd $m>1$ with $\gcd(m,6)=1$, the character $\chi_{m^4}$ is nontrivial.
+\end{theorem}
+\begin{proof}
+If $\chi_N$ were trivial, Lemma~\ref{lem:cusp-descent} would make $g_N$ a meromorphic function on $X_0(N)_\CC$. Its definition \eqref{eq:gN}, with the fixed holomorphic logarithms, is precisely the generalized eta product $G_r$ of Curc\'o-Iranzo's Proposition 3.9, with $r_1=-\tfrac12$, $r_N=\tfrac12$, and all other exponents zero. That proposition's necessary condition (i) requires every exponent to be an integer for modularity on $X_0(N)_\CC$. The half-integer exponents contradict it, so $\chi_N$ is nontrivial.
+\end{proof}
+
+\subsection*{Nontriviality by bounded denominators}
+We give a second argument for character nontriviality, using the bounded-denominator theorem for congruence modular units. The power-series implication is proved explicitly below.
+
+\begin{lemma}[A formal power-series integrality test]\label{lem:bd-gauss}
+Suppose $H\in1+q\QQ[[q]]$ has bounded denominators and $H^2\in\ZZ[[q]]$. Then $H\in\ZZ[[q]]$.
+\end{lemma}
+\begin{proof}
+Fix a rational prime $\ell$. By bounded denominators there exists a least integer $k\ge0$ for which $\ell^kH\in\ZZ_{(\ell)}[[q]]$, where $\ZZ_{(\ell)}$ consists of rationals with denominator prime to $\ell$. Suppose $k>0$. Then
+\[
+(\ell^kH)^2=\ell^{2k}H^2\equiv0\pmod\ell.
+\]
+Since $\mathbb F_\ell[[q]]$ is an integral domain, the reduction of $\ell^kH$ is zero. All its coefficients are divisible by $\ell$, contradicting the minimality of $k$. Thus $k=0$ for every prime $\ell$, so every rational coefficient of $H$ is integral.
+\end{proof}
+
+\begin{theorem}[Alternative bounded-denominator proof of nontriviality]\label{thm:bd-nontrivial}
+Let $m>1$ be odd and coprime to $6$, and set $N=m^4$. The character $\chi_N$ defined in Lemma~\ref{lem:sqrt-character} is nontrivial. The proof uses bounded denominators and does not invoke Theorem~\ref{thm:curco}.
+\end{theorem}
+\begin{proof}
+Lemmas~\ref{lem:eta-quotient} and \ref{lem:sqrt-character} establish the eta quotient and its quadratic character without using the eta-exponent criterion. Write $q=e^{2\pi iz}$. Since $m$ is odd and $3\nmid m$, one has $N\equiv1\pmod{48}$, and hence the integer $h=(N-1)/48$ is positive. The eta product gives the expansion
+\begin{equation}\label{eq:HN}
+g_N(z)=q^hH_N(q),\qquad H_N(q)=\prod_{n=1}^\infty\left(\frac{1-q^{Nn}}{1-q^n}\right)^{1/2}\in1+q\QQ[[q]],
+\end{equation}
+where the formal square root is uniquely specified by constant coefficient $1$. Its square is
+\begin{equation}\label{eq:RN}
+H_N(q)^2=R_N(q):=\prod_{n=1}^\infty\frac{1-q^{Nn}}{1-q^n}\in\ZZ[[q]].
+\end{equation}
+Since $N>1$, the coefficient of $q$ in $R_N$ is $1$. Equating the linear coefficients in $H_N^2=R_N$ gives
+\begin{equation}\label{eq:half-coeff}
+H_N(q)=1+\tfrac12q+O(q^2).
+\end{equation}
+Assume $\chi_N$ trivial. Lemma~\ref{lem:cusp-descent} makes $g_N$ a modular unit for the congruence subgroup $\Gzero N$: it is invariant, holomorphic and nonzero on $\HH$, and meromorphic at cusps. Cuspidal zeros and poles are allowed for modular units. Since $h=(N-1)/48\in\ZZ_{>0}$, \eqref{eq:HN} gives $g_N=q^hH_N(q)\in\QQ((q))$. Thus Streng's Proposition 4.6 applies and implies bounded denominators for $g_N$, hence for $H_N=q^{-h}g_N$. Since $H_N(0)=1$ and $H_N^2=R_N\in\ZZ[[q]]$, Lemma~\ref{lem:bd-gauss} (also Streng's Corollary 4.5 applied to $H_N\cdot H_N$) forces $H_N\in\ZZ[[q]]$, contradicting the coefficient $1/2$ in \eqref{eq:half-coeff}. Therefore $\chi_N$ is nontrivial.
+\end{proof}
+
+\begin{remark}[Two nontriviality arguments]\label{rem:obstructions}
+The two arguments share eta-quotient modularity and cusp descent. Theorem~\ref{thm:eta-nontrivial} uses the eta-exponent integrality criterion, while Theorem~\ref{thm:bd-nontrivial} uses bounded denominators directly. In the formalization, the necessity of integral eta exponents in Theorem~\ref{thm:curco} is itself established using bounded denominators and the Gauss lemma. The two formal proof routes are distinct, but their underlying obstructions are therefore not logically independent. Theorem~\ref{thm:bd-nontrivial} does not invoke Theorem~\ref{thm:curco}.
+\end{remark}
+
+\begin{remark}[Why a cusp-parity shortcut is insufficient]\label{rem:cusp-parity}
+A tempting but incorrect replacement for Theorem~\ref{thm:curco} is to assert that $f_N=\eta(Nz)/\eta(z)$ always has odd order at some cusp. For $N=7^4=2401$, the cusp orders, indexed by denominator $d=1,7,49,343,2401$, are respectively
+\[\qquad-100,\quad-2,\quad0,\quad2,\quad100.\]
+Indeed, the eta divisor formula in \cite[Lemma 3.7]{Curco} gives
+\[
+\ord_d(f_N)=\frac{d^2-N}{24\gcd(d^2,N)}.
+\]
+All these orders are even. Thus single-valuedness on the upper half-plane is not enough; the global integrality criterion proves an obstruction invisible in this example to cusp-order parity alone.
+\end{remark}
+
+\begin{lemma}[Exact logarithmic multiplier]\label{lem:log-multiplier}
+For every $\gamma=\left(\begin{smallmatrix}a&b\\Nc&d\end{smallmatrix}\right)\in\Gzero N$ with $c>0$,
+\begin{equation}\label{eq:exact-chi}
+\frac{g_N(\gamma z)}{g_N(z)}
+=\exp\!\left(\frac{\pi i}{24}\varphi_N(\gamma)\right)
+=(-1)^{\varphi_N(\gamma)/24}.
+\end{equation}
+In particular, $\varphi_N(\gamma)\in24\ZZ$.
+\end{lemma}
+\begin{proof}
+Apply Theorem~\ref{thm:log-eta} to $K_N(\gamma)$ at $Nz$ and to $\gamma$ at $z$. Both matrices have positive lower-left entry, though their other entries need not be positive; the definition \eqref{eq:phi-signed} therefore applies to both. Because $K_N(\gamma)(Nz)=N\gamma z$ and the lower-row expressions are both $Ncz+d$, the logarithmic terms agree and cancel on subtraction. Therefore
+\[
+\log f_N(\gamma z)-\log f_N(z)
+=\frac{\pi i}{12}\bigl[\Phi(K_N(\gamma))-\Phi(\gamma)\bigr]
+=\frac{\pi i}{12}\varphi_N(\gamma),
+\]
+where $\log f_N$ denotes the fixed difference of canonical eta logarithms, not an independently chosen principal logarithm of $f_N$. Since $f_N$ is invariant, exponentiating shows $\varphi_N(\gamma)\in24\ZZ$. Dividing this \emph{exact logarithmic identity} by two yields \eqref{eq:exact-chi} with no unspecified branch correction: the same fixed canonical logarithms define $g_N$.
+\end{proof}
+
+\begin{lemma}[Transpose identity with explicit semigroup proof]\label{lem:transpose}
+For every matrix $X=\left(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\right)\in\Mtw$ with all four entries strictly positive,
+\begin{equation}\label{eq:transpose}
+\Phi(X)+\Phi(X^T)=6.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Put $U=\left(\begin{smallmatrix}1&1\\0&1\end{smallmatrix}\right)$ and $L=\left(\begin{smallmatrix}1&0\\1&1\end{smallmatrix}\right)$. The Euclidean subtraction algorithm gives a factorization of every nonnegative unimodular integral matrix as a word in $U,L$; a strictly positive matrix contains both letters. Write $X=[C_1,C_2]$. If $C_1\ge C_2$ entrywise, right-multiply by $L^{-1}$ to obtain $[C_1-C_2,C_2]$. If $C_2\ge C_1$ entrywise, right-multiply by $U^{-1}$ to obtain $[C_1,C_2-C_1]$. Equal coordinates are allowed. For determinant one, no strict crossing inequality can occur except at the identity. Each subtraction strictly decreases the sum of the entries, so the procedure terminates at the identity.
+
+We now establish the word formula without assigning an unproved boundary value to $\Phi(U)$. Let $X=\left(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\right)$ be strictly positive. Directly from periodicity of Dedekind sums,
+\[
+\Phi(XU)=\Phi\!\begin{pmatrix}a&a+b\\c&c+d\end{pmatrix}
+=\frac{a+c+d}{c}-12s(c+d,c)=\Phi(X)+1.
+\]
+For $XL=\left(\begin{smallmatrix}a+b&b\\c+d&d\end{smallmatrix}\right)$, Dedekind reciprocity and $s(c+d,d)=s(c,d)$ give
+\[
+12s(d,c+d)-12s(d,c)=1-\frac{d^2+1}{c(c+d)}.
+\]
+The determinant relation $ad-bc=1$ also gives
+\[
+\frac{a+b+d}{c+d}-\frac{a+d}{c}=-\frac{d^2+1}{c(c+d)}.
+\]
+Subtracting proves $\Phi(XL)=\Phi(X)-1$.
+For the initial positive blocks $U^rL^s$ and $L^sU^r$ with $r,s\ge1$, their lower-left entry is $s$, their diagonal sum is $2+rs$, and $s(1,s)=(s-1)(s-2)/(12s)$. Consequently
+\[
+\Phi(U^rL^s)=\Phi(L^sU^r)=r-s+3.
+\]
+Any positive word has an initial block of one of these two forms. Inducting over the remaining letters with the two identities above yields
+\[
+\Psi(X)=\Phi(X)-3=\#U-\#L.
+\]
+Transposition reverses the word and exchanges $U$ and $L$, so $\Psi(X^T)=-\Psi(X)$. Since both $X$ and $X^T$ are strictly positive, adding $\Phi=\Psi+3$ proves \eqref{eq:transpose}.
+\end{proof}
+
+\begin{lemma}[Homomorphism and symmetrization]\label{lem:symmetrization}
+For strictly positive $G=\left(\begin{smallmatrix}a&b\\Nc&d\end{smallmatrix}\right)\in\Gzero N$, define the scaled adjoint
+\[
+G^\sigma=\begin{pmatrix}a&c\\Nb&d\end{pmatrix}.
+\]
+Then $G^\sigma\in\Gzero N$ is strictly positive, and $C=GG^\sigma\in\FF_{m^2}$. Moreover,
+\begin{equation}\label{eq:symmetrization}
+\varphi_N(G^\sigma)=\varphi_N(G),\qquad \varphi_N(C)=2\varphi_N(G),\qquad W_1(C)=\frac{\varphi_N(G)}{12}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+The determinant of $G^\sigma$ is $ad-Nbc=1$ and
+\begin{equation}\label{eq:matrix-C}
+C=\begin{pmatrix}a^2+Nb^2&ac+bd\\N(ac+bd)&Nc^2+d^2\end{pmatrix}.
+\end{equation}
+The entries of $C$ are positive integers, and direct expansion gives $\det C=(ad-Nbc)^2=1$. Its lower-left entry is $N$ times its upper-right entry; thus $C\in\FF_{m^2}$ for $N=m^4$. Lemma~\ref{lem:transpose} gives $\Phi(X)+\Phi(X^T)=6$ for positive $X$.
+\[
+\begin{aligned}
+\varphi_N(G^\sigma)
+&=\Phi(G^T)-\Phi(G^\sigma)\\
+&=(6-\Phi(G))-(6-\Phi(K_N(G)))=\varphi_N(G).
+\end{aligned}
+\]
+For strictly positive $G_1,G_2\in\Gzero N$, both rescaled matrices $K_N(G_1),K_N(G_2)$ are strictly positive, and $K_N(G_1G_2)=K_N(G_1)K_N(G_2)$. Applying the positive-sector cocycle of Theorem~\ref{thm:cocycle} to both products, the $-3$ corrections cancel in their difference. Thus $\varphi_N(G_1G_2)=\varphi_N(G_1)+\varphi_N(G_2)$ in this sector. Taking $G_1=G$ and $G_2=G^\sigma$ gives $\varphi_N(C)=2\varphi_N(G)$. This direct argument avoids any additional signed-cocycle conventions outside the positive sector.
+Finally $K_N(C)=C^T$ because $C$ has off-diagonal entries $u,Nu$. Therefore, by \eqref{eq:transpose},
+\[
+\varphi_N(C)=\Phi(C^T)-\Phi(C)=6-2\Phi(C)=-2\Psi(C)=24W_1(C),
+\]
+which proves the last identity.
+\end{proof}
+
+\begin{lemma}[Positive representative of a negative character]\label{lem:positive-rep}
+Suppose $N\equiv1\pmod{48}$ and the character $\chi_N$ of Lemma~\ref{lem:sqrt-character} is nontrivial. Then there exists a strictly positive $G\in\Gzero N$ with $\chi_N(G)=-1$.
+\end{lemma}
+\begin{proof}
+Let $\gamma\in\Gzero N$ have $\chi_N(\gamma)=-1$. As $\chi_N(-I)=1$ (because $-I$ acts trivially on $\HH$), replace $\gamma$ by $-\gamma$ if needed so its lower-left entry $Nc$ is positive. The subgroup of upper triangular matrices in $\Gzero N$ is $\{\pm T^k\}$ with $T=\left(\begin{smallmatrix}1&1\\0&1\end{smallmatrix}\right)$. Since
+\[
+\frac{f_N(z+1)}{f_N(z)}=e^{\pi i(N-1)/12}=1,\qquad
+\frac{g_N(z+1)}{g_N(z)}=e^{\pi i(N-1)/24}=1
+\]
+for $N\equiv1\pmod{48}$, $\chi_N(T)=1$. Thus $c\ne0$. Right multiplication by $T^k$ with $k\gg0$ makes the lower-right entry positive while leaving the positive lower-left entry unchanged. Left multiplication by $T^\ell$ with $\ell\gg0$ then makes both top-row entries positive. Both transformations preserve $\chi_N=-1$. The resulting $G$ is strictly positive.
+\end{proof}
+
+\begin{theorem}[Universal odd-square witness from a modular-unit character]\label{thm:square-witness}
+Let $m>1$ be odd and $\gcd(m,6)=1$. There exists $C\in\FF_{m^2}$ such that $W_1(C)\equiv2\pmod4$. Consequently $\LL_{m^2}=\GG_{m^2}$.
+\end{theorem}
+\begin{proof}
+Put $N=m^4$. Either Theorem~\ref{thm:eta-nontrivial} or \ref{thm:bd-nontrivial} gives $\chi_N\ne1$. Lemma~\ref{lem:positive-rep} provides a strictly positive $G\in\Gzero N$ with $\chi_N(G)=-1$. By \eqref{eq:exact-chi}, $\chi_N(G)=(-1)^{\varphi_N(G)/24}$ and $\varphi_N(G)\in24\ZZ$, whence $\varphi_N(G)\equiv24\pmod{48}$. The scaled adjoint of Lemma~\ref{lem:symmetrization} produces $C=GG^\sigma\in\FF_{m^2}$ with
+\[
+W_1(C)=\frac{\varphi_N(G)}{12}\equiv2\pmod4.
+\]
+Thus $\chi_N(G)=-1\Rightarrow\varphi_N(G)\equiv24\pmod{48}\Rightarrow W_1(C)\equiv2\pmod4$, exactly the witness required by Lemma~\ref{lem:square-glue}. Therefore $\LL_{m^2}=\GG_{m^2}$. The scope of the formal verification of this argument is described in Section~\ref{sec:formalization}.
+\end{proof}
+
+\section{Assembly of the universal conclusion}\label{sec:assembly}
+\begin{proof}[Proof of Theorem~\ref{thm:universal}]
+For even $q$, use the previously established result in Theorem~\ref{thm:known-cases}. For odd nonsquare $q$, apply Theorem~\ref{thm:non-square}. If $q=m^2$ is an odd square with $3\mid m$ or $5\mid m$, use Theorem~\ref{thm:known-cases}. In every other odd-square case, $\gcd(m,30)=1$, and hence $\gcd(m,6)=1$; Theorem~\ref{thm:square-witness} applies directly, without splitting into classes modulo eight. These cases exhaust all $q\ge2$, proving $\LL_q=\GG_q$. Kural's transfer implication in Theorem~\ref{thm:kural} yields the claimed numerator-range characterization.
+\end{proof}
+
+\section{Conclusion}
+The auxiliary label equality is obtained by combining two arithmetic constructions. For odd nonsquare parameters, an explicit power-of-two matrix weight and a Jacobi-symbol parity witness generate a primitive label. For odd-square parameters, a quadratic character associated with the analytic square root of an eta quotient supplies a negative-value matrix; symmetrization converts this into a weight congruent to $2$ modulo $4$. Palindromic products and powers then generate the predicted auxiliary subgroup. Established results for the remaining denominator classes complete the argument.
+
+The connection between eta-quotient characters, exact Rademacher weights, and Dedekind-sum residue coverage may be useful in other questions where an arithmetic existence problem can be expressed as a nontriviality statement for a modular character.
+
+
+\section{Formalization and verification}\label{sec:formalization}
+\paragraph{Statement correspondence and software.}
+The formalization uses Lean 4.36.0 and Mathlib, pinned to the following commits:
+\begin{quote}\small
+Lean: \texttt{611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9}\\
+Mathlib: \texttt{fc4f59e577feb1a4956671bc04ac18aaaf8cd842}
+\end{quote}
+It also uses relevant TauCeti results on bounded denominators. Appendix~\ref{app:correspondence} lists the fully qualified Lean declaration names and their modules for each of the 31 numbered results. Several results require more than one declaration to cover their full statements. Lean checked the types of all 38 listed declarations and their axiom dependencies; the only axioms used are drawn from \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}. In particular, the two translation declarations for Theorem~\ref{thm:log-eta} establish the exponential eta transformation and its logarithmic counterpart. In the formalization, the cases of Theorem~\ref{thm:known-cases} are not imported from \cite{Kural}; they are derived from the formal proof of Theorem~\ref{thm:universal}, which does not use them.
+
+\paragraph{Proof checking.}
+A single unified export of the proof environment was accepted in six checker runs (Table~\ref{tab:checker-coverage}). These checkers represent four substantially distinct implementation families, rather than six fully independent kernels. The export included the declarations associated with all 31 numbered results, with 36 named declarations explicitly checked for statement correspondence and axiom dependencies. The two additional translation identities were explicitly checked with Lean in a subsequent examination of the saved compiled proof environment; they were not separately named targets of the six earlier checker runs. Thus the table reports coverage across 31 results and six runs, not 186 separate checker executions.
+
+\begin{table}[htbp]
+\centering
+\caption{Results of the six proof-checker runs on the unified export. Coverage counts manuscript results, not separate checker executions.}\label{tab:checker-coverage}
+\begin{tabular}{@{}llcc@{}}
+\toprule
+Checker & Implementation family & Result coverage & Exit code \\
+\midrule
+Official Lean checker & Lean C++ kernel & 31/31 & 0 \\
+Lean paranoid checker & Lean C++ kernel & 31/31 & 0 \\
+Nanoda & Rust & 31/31 & 0 \\
+Lean4Lean & Lean & 31/31 & 0 \\
+Con-Leche & Verified-checker family & 31/31 & 0 \\
+Con-Ron & Verified-checker family & 31/31 & 0 \\
+\midrule
+Total & Four families & \multicolumn{2}{c@{}}{6 runs, all exit code 0} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Scope of the analytic formalization.}
+Meromorphic modular functions and units in Theorems~\ref{thm:newman}, \ref{thm:curco} and
+\ref{thm:bd}, and in Lemmas~\ref{lem:eta-quotient} and \ref{lem:cusp-descent}, are
+represented by analytic invariance and regularity on the upper half-plane, together with
+finite-order cusp expansions, with the appropriate nonvanishing condition for units.
+Theorems~\ref{thm:eta-nontrivial} and \ref{thm:bd-nontrivial} inherit the same
+representation through the results they invoke. The descent formalization additionally uses
+an explicit orbit quotient, cusp charts, and compatibility between cusp representatives. It
+does not construct the compact Riemann surface $X_0(N)$ as a manifold, nor separately
+formalize holomorphy in elliptic quotient charts. Correspondence with the classical analytic
+description was assessed in the semantic review; the geometric equivalence is not claimed as
+a separately kernel-certified construction. The two formal nontriviality routes share
+bounded-denominator foundations, as explained in Remark~\ref{rem:obstructions}. Where a
+formal statement quantifies more generally than the manuscript — for instance over every
+holomorphic logarithm of $\eta$ in the formal counterpart of Theorem~\ref{thm:curco} — the
+formal statement implies the manuscript statement.
+
+\paragraph{Clean-source reproducibility.}
+The source collection R19 contains 603 Lean modules, including the relevant
+third-party sources, and pins the exact toolchain and dependency revisions. It was
+compiled in a fresh Linux environment (Google Colab) containing no previously built project objects: all 603
+modules were rebuilt from source, and the resulting environment was then used to re-check
+every declaration listed in Appendix~\ref{app:correspondence}, with 38 of 38 passing both
+the statement-signature check and the axiom-dependency check. The declaration names in
+Appendix~\ref{app:correspondence} allow each result to be located and examined using Lean's
+\texttt{\#check} and \texttt{\#print axioms} commands. The six checker runs reported in
+Table~\ref{tab:checker-coverage} were carried out earlier, on a unified export of the proof
+environment; they are separate evidence and are not a replay of this clean-source rebuild.
+The source of Theorem~\ref{thm:dirichlet} was recovered by reconstruction and is included in
+the rebuilt collection. The distribution copy preserves the Lean code and dependency pins;
+only source comments, documentation and licensing metadata were updated. The recorded
+clean build concerns R19, and the distribution verifier permits a fresh reproduction.
+
+\paragraph{Availability and license.}
+The formalization will be released under the Apache License~2.0, subject to third-party
+rights and attribution clearance; third-party sources retain their own notices and licenses.
+A permanent repository URL or DOI, together with the build log and the declaration-check
+records, will be provided at release. No human peer-review verdict is claimed.
+
+\paragraph{Acknowledgments, contributions and AI assistance.}
+The formalization is built on Lean~4 and Mathlib and uses results from the TauCeti library
+on bounded denominators; TauCeti supplies a substantial part of the accompanying source
+collection and retains its own notices and license. The development also uses a Dedekind-sum
+formalization by Carles Mar\'in, whose copyright and license notice are retained. The author thanks the contributors to
+Lean, Mathlib and TauCeti, and the authors of the proof-checking implementations used here:
+the official Lean checker and its paranoid mode, Nanoda, Lean4Lean, Con-Leche and Con-Ron.
+AI tools, including ChatGPT and Claude, were used extensively in mathematical exploration,
+proof development, formalization, computational testing, and critical review; individual
+results were drafted, checked and revised with their assistance, and the formal statements
+were reconciled against the manuscript in AI-assisted semantic review. The author directed
+the investigation, selected and verified the final statements, and accepts responsibility for
+the manuscript and the claims made in it. AI-assisted review is not a substitute for human
+peer review.
+
+\paragraph{Note added.}
+The mathematical content of this paper was completed by 23 November 2026, when the manuscript was frozen. On 2 December 2026, L\"ageler \cite{Laegeler} posted a proof of Girstmair's conjecture for all $q$. The formal verification continued after that date. Both the mathematical proof and its formalization were developed independently, and we have not consulted that work.
+
+\appendix
+\section{A limitation of positive parabolic words}
+The following elementary calculation identifies a subgroup on which the eta character is trivial. It is compatible with nontriviality on the full congruence subgroup.
+
+Let $U=\left(\begin{smallmatrix}1&1\\0&1\end{smallmatrix}\right)$ and $L=\left(\begin{smallmatrix}1&0\\1&1\end{smallmatrix}\right)$. Fix $N=m^4\equiv1\pmod{48}$ and consider a word
+\[
+G=U^{x_1}L^{Nc_1}U^{x_2}L^{Nc_2}\cdots U^{x_r}L^{Nc_r},\qquad x_i,c_i\in\ZZ_{>0}.
+\]
+It is a strictly positive element of $\Gzero N$ (the lower-left entry is divisible by $N$, and the determinant is $1$).
+
+\begin{proposition}[Parabolic-word obstruction]\label{prop:parabolic}
+For every word $G$ of the displayed form,
+\[
+\varphi_N(G)=(N-1)\left(\sum_{i=1}^r x_i+\sum_{i=1}^r c_i\right),\qquad \chi_N(G)=+1.
+\]
+\end{proposition}
+\begin{proof}
+The rescaling $K_N$ acts by $K_N(U^x)=U^{Nx}$ and $K_N(L^{Nc})=L^c$ and respects multiplication on $\Gzero N$. By the positive-word formula proved in Lemma~\ref{lem:transpose}, $\Psi$ is the number of $U$ letters minus the number of $L$ letters. Thus
+\[
+\Psi(G)=\sum_i x_i-N\sum_i c_i,\qquad
+\Psi(K_N(G))=N\sum_i x_i-\sum_i c_i.
+\]
+Taking their difference gives the stated value of $\varphi_N$. Since $48\mid N-1$, the quotient $\varphi_N(G)/24$ is even. The exact character formula \eqref{eq:exact-chi} yields $\chi_N(G)=+1$.
+\end{proof}
+
+\begin{remark}[What this obstruction does not say]
+The subgroup generated by $U$ and $L^N$ lies in the kernel of $\chi_N$. The character is nevertheless nontrivial on the full group $\Gzero N$ by Theorem~\ref{thm:eta-nontrivial} (or Theorem~\ref{thm:bd-nontrivial}).
+\end{remark}
+
+\clearpage
+\section{Lean declaration correspondence}\label{app:correspondence}
+The table gives the exact fully qualified declaration names and the modules that define them. Line breaks in names are typographical and introduce no spaces. A result with multiple entries is represented by the listed declarations together; the two routes for Theorem~\ref{thm:eta-nontrivial} are distinguished by their mathematical dependencies: the supplementary declaration ending in \texttt{manuscript\_route} invokes the general eta-exponent criterion, while the other declaration uses bounded denominators. The original declaration names are retained. An asterisk marks the two translation declarations explicitly checked by Lean after the six proof-checker runs. All 38 listed declarations passed the subsequent Lean type and axiom-dependency checks described in Section~\ref{sec:formalization}.
+
+\begingroup
+\small
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.13}
+\begin{longtable}{@{}p{.075\linewidth}>{\raggedright\arraybackslash}p{.535\linewidth}>{\raggedright\arraybackslash}p{.35\linewidth}@{}}
+\toprule
+Result & Lean declaration & Defining module \\
+\midrule
+\endfirsthead
+\multicolumn{3}{@{}l}{\small\itshape Appendix~\thesection\ (continued)} \\
+\toprule
+Result & Lean declaration & Defining module \\
+\midrule
+\endhead
+\midrule
+\multicolumn{3}{r@{}}{\small Continued on next page} \\
+\endfoot
+\bottomrule
+\endlastfoot
+1.1 & \texttt{FinalProof.\allowbreak{}Citadel73.\allowbreak{}paperI\_\allowbreak{}theorem\_\allowbreak{}1\_\allowbreak{}1\_\allowbreak{}exact} & \texttt{Citadel73.\allowbreak{}ManuscriptReconciliation} \\
+\addlinespace[2pt]
+1.2 & \texttt{FinalProof.\allowbreak{}Consolidation.\allowbreak{}paperI\_\allowbreak{}theorem\_\allowbreak{}1\_\allowbreak{}2} & \texttt{Dedekind.\allowbreak{}ConsolidationTheorem12} \\
+\addlinespace[2pt]
+1.3 & \texttt{FinalProof.\allowbreak{}Citadel73R2.\allowbreak{}paperI\_\allowbreak{}theorem\_\allowbreak{}1\_\allowbreak{}3\_\allowbreak{}complete} & \texttt{Citadel73R2.\allowbreak{}ResidueCorrespondence} \\
+\addlinespace[2pt]
+1.4 & \texttt{FinalProof.\allowbreak{}Citadel73.\allowbreak{}paperI\_\allowbreak{}theorem\_\allowbreak{}1\_\allowbreak{}4\_\allowbreak{}coverage} & \texttt{Citadel73.\allowbreak{}ManuscriptReconciliation} \\
+ & \texttt{FinalProof.\allowbreak{}Citadel73.\allowbreak{}paperI\_\allowbreak{}theorem\_\allowbreak{}1\_\allowbreak{}4\_\allowbreak{}numerators} & \texttt{Citadel73.\allowbreak{}ManuscriptReconciliation} \\
+\addlinespace[2pt]
+1.5 & \texttt{FinalProof.\allowbreak{}Citadel75G.\allowbreak{}paperI\_\allowbreak{}theorem\_\allowbreak{}1\_\allowbreak{}5} & \texttt{Citadel75G.\allowbreak{}Theorem15} \\
+\addlinespace[2pt]
+1.6 & \texttt{FinalProof.\allowbreak{}Citadel74R1.\allowbreak{}paperI\_\allowbreak{}theorem\_\allowbreak{}1\_\allowbreak{}6} & \texttt{Citadel74R1.\allowbreak{}Theorem16} \\
+\addlinespace[2pt]
+1.7 & \texttt{FinalProof.\allowbreak{}Consolidation.\allowbreak{}paperI\_\allowbreak{}theorem\_\allowbreak{}1\_\allowbreak{}7} & \texttt{Dedekind.\allowbreak{}ConsolidationTheorem17} \\
+\addlinespace[2pt]
+1.8 & \texttt{FinalProof.\allowbreak{}Newman76T.\allowbreak{}paperI\_\allowbreak{}theorem\_\allowbreak{}1\_\allowbreak{}8} & \texttt{Newman.\allowbreak{}NewmanTheorem} \\
+\addlinespace[2pt]
+1.9 & \texttt{FinalProof.\allowbreak{}Batch90.\allowbreak{}paperI\_\allowbreak{}theorem\_\allowbreak{}1\_\allowbreak{}9} & \texttt{Concordance91C.\allowbreak{}Theorem19Final90} \\
+\addlinespace[2pt]
+1.10 & \texttt{FinalProof.\allowbreak{}Batch85G.\allowbreak{}paperI\_\allowbreak{}theorem\_\allowbreak{}1\_\allowbreak{}10\_\allowbreak{}analytic} & \texttt{Citadel85G.\allowbreak{}Assembly} \\
+ & \texttt{FinalProof.\allowbreak{}Batch86.\allowbreak{}paperI\_\allowbreak{}theorem\_\allowbreak{}1\_\allowbreak{}10\_\allowbreak{}unit} & \texttt{Citadel86A.\allowbreak{}Interface} \\
+\addlinespace[2pt]
+1.11 & \texttt{FinalProof.\allowbreak{}GaussLemma.\allowbreak{}gauss\_\allowbreak{}lemma\_\allowbreak{}bounded\_\allowbreak{}denominators} & \texttt{GaussLemma} \\
+\addlinespace[2pt]
+1.12 & \texttt{FinalProof.\allowbreak{}LogRademacher57B.\allowbreak{}paper1\_\allowbreak{}theorem\_\allowbreak{}1\_\allowbreak{}12} & \texttt{Dedekind.\allowbreak{}PaperI\_\allowbreak{}ExactLogRademacher57B} \\
+ & \texttt{FinalProof.\allowbreak{}LogRademacher57B.\allowbreak{}fixed\_\allowbreak{}log\_\allowbreak{}theorem\_\allowbreak{}1\_\allowbreak{}12} & \texttt{Dedekind.\allowbreak{}PaperI\_\allowbreak{}ExactLogRademacher57B} \\
+ & \texttt{FinalProof.\allowbreak{}eta\_\allowbreak{}add\_\allowbreak{}one\_\allowbreak{}48}\textsuperscript{*} & \texttt{Dedekind.\allowbreak{}EtaTranslation48} \\
+ & \texttt{FinalProof.\allowbreak{}ExactLog.\allowbreak{}eta\_\allowbreak{}log\_\allowbreak{}T\_\allowbreak{}56}\textsuperscript{*} & \texttt{Dedekind.\allowbreak{}PaperI\_\allowbreak{}ExactLogEta56} \\
+\addlinespace[2pt]
+2.1 & \texttt{FinalProof.\allowbreak{}Consolidation.\allowbreak{}paperI\_\allowbreak{}lemma\_\allowbreak{}2\_\allowbreak{}1} & \texttt{Dedekind.\allowbreak{}ConsolidationLemma21} \\
+\addlinespace[2pt]
+2.2 & \texttt{FinalProof.\allowbreak{}Consolidation.\allowbreak{}paperI\_\allowbreak{}lemma\_\allowbreak{}2\_\allowbreak{}2} & \texttt{Dedekind.\allowbreak{}ConsolidationLemma22} \\
+\addlinespace[2pt]
+3.1 & \texttt{FinalProof.\allowbreak{}Consolidation59.\allowbreak{}paperI\_\allowbreak{}lemma\_\allowbreak{}3\_\allowbreak{}1\_\allowbreak{}59} & \texttt{Dedekind.\allowbreak{}PaperI\_\allowbreak{}Seed59} \\
+\addlinespace[2pt]
+3.2 & \texttt{FinalProof.\allowbreak{}Citadel64FR2.\allowbreak{}paperI\_\allowbreak{}lemma\_\allowbreak{}3\_\allowbreak{}2} & \texttt{Citadel64FR2.\allowbreak{}PaperILemma32} \\
+\addlinespace[2pt]
+3.3 & \texttt{FinalProof.\allowbreak{}Citadel.\allowbreak{}paperI\_\allowbreak{}theorem\_\allowbreak{}3\_\allowbreak{}3} & \texttt{Dedekind.\allowbreak{}PaperI\_\allowbreak{}Theorem33} \\
+\addlinespace[2pt]
+4.1 & \texttt{FinalProof.\allowbreak{}Consolidation60.\allowbreak{}paperI\_\allowbreak{}lemma\_\allowbreak{}4\_\allowbreak{}1\_\allowbreak{}60} & \texttt{Dedekind.\allowbreak{}PaperI\_\allowbreak{}Containment60} \\
+\addlinespace[2pt]
+4.2 & \texttt{FinalProof.\allowbreak{}Consolidation.\allowbreak{}paperI\_\allowbreak{}lemma\_\allowbreak{}4\_\allowbreak{}2} & \texttt{Dedekind.\allowbreak{}ConsolidationLemma42} \\
+\addlinespace[2pt]
+5.1 & \texttt{FinalProof.\allowbreak{}Test77B.\allowbreak{}paperI\_\allowbreak{}lemma\_\allowbreak{}5\_\allowbreak{}1\_\allowbreak{}actual\_\allowbreak{}width} & \texttt{Newman.\allowbreak{}Lemma51CuspWidth} \\
+\addlinespace[2pt]
+5.2 & \texttt{FinalProof.\allowbreak{}Consolidation58.\allowbreak{}paper1\_\allowbreak{}lemma\_\allowbreak{}5\_\allowbreak{}2\_\allowbreak{}exact\_\allowbreak{}58} & \texttt{Dedekind.\allowbreak{}PaperI\_\allowbreak{}Consolidation58Lemma52} \\
+\addlinespace[2pt]
+5.3 & \texttt{FinalProof.\allowbreak{}Test83.\allowbreak{}paperI\_\allowbreak{}lemma\_\allowbreak{}5\_\allowbreak{}3} & \texttt{Citadel83.\allowbreak{}Lemma53} \\
+ & \texttt{FinalProof.\allowbreak{}Batch86.\allowbreak{}paperI\_\allowbreak{}lemma\_\allowbreak{}5\_\allowbreak{}3\_\allowbreak{}shared} & \texttt{Citadel86B.\allowbreak{}Root} \\
+\addlinespace[2pt]
+5.4 & \texttt{FinalProof.\allowbreak{}FinalAudit91.\allowbreak{}paperI\_\allowbreak{}theorem\_\allowbreak{}5\_\allowbreak{}4\_\allowbreak{}manuscript\_\allowbreak{}route} & \texttt{Audit91\_\allowbreak{}Unified} \\
+ & \texttt{FinalProof.\allowbreak{}Concordance91C.\allowbreak{}paperI\_\allowbreak{}theorem\_\allowbreak{}5\_\allowbreak{}4} & \texttt{Concordance91C.\allowbreak{}Theorem54Final} \\
+\addlinespace[2pt]
+5.5 & \texttt{FinalProof.\allowbreak{}Consolidation58.\allowbreak{}paper1\_\allowbreak{}lemma\_\allowbreak{}5\_\allowbreak{}5\_\allowbreak{}58} & \texttt{Dedekind.\allowbreak{}PaperI\_\allowbreak{}Consolidation58Lemma55} \\
+\addlinespace[2pt]
+5.6 & \texttt{FinalProof.\allowbreak{}ExternalBridge.\allowbreak{}paperI\_\allowbreak{}theorem\_\allowbreak{}5\_\allowbreak{}6} & \texttt{Dedekind.\allowbreak{}PaperI\_\allowbreak{}Theorem56Tau} \\
+\addlinespace[2pt]
+5.9 & \texttt{FinalProof.\allowbreak{}Lemma59Exact57C.\allowbreak{}paper1\_\allowbreak{}lemma\_\allowbreak{}5\_\allowbreak{}9} & \texttt{Dedekind.\allowbreak{}PaperI\_\allowbreak{}Lemma59ExactMultiplier57C} \\
+\addlinespace[2pt]
+5.10 & \texttt{FinalProof.\allowbreak{}phi\_\allowbreak{}transpose\_\allowbreak{}clean\_\allowbreak{}14} & \texttt{Dedekind.\allowbreak{}TransposeClean} \\
+\addlinespace[2pt]
+5.11 & \texttt{FinalProof.\allowbreak{}Consolidation58.\allowbreak{}paper1\_\allowbreak{}lemma\_\allowbreak{}5\_\allowbreak{}11\_\allowbreak{}shared\_\allowbreak{}58} & \texttt{Dedekind.\allowbreak{}PaperI\_\allowbreak{}Consolidation58Lemma511} \\
+\addlinespace[2pt]
+5.12 & \texttt{FinalProof.\allowbreak{}Consolidation58.\allowbreak{}paper1\_\allowbreak{}lemma\_\allowbreak{}5\_\allowbreak{}12\_\allowbreak{}shared\_\allowbreak{}58} & \texttt{Dedekind.\allowbreak{}PaperI\_\allowbreak{}Consolidation58Lemma512} \\
+\addlinespace[2pt]
+5.13 & \texttt{FinalProof.\allowbreak{}SquareClosure63.\allowbreak{}paperI\_\allowbreak{}theorem\_\allowbreak{}5\_\allowbreak{}13} & \texttt{Dedekind.\allowbreak{}PaperI\_\allowbreak{}SquareClosure63} \\
+\addlinespace[2pt]
+A.1 & \texttt{FinalProof.\allowbreak{}Test79BR1.\allowbreak{}paperI\_\allowbreak{}proposition\_\allowbreak{}A\_\allowbreak{}1} & \texttt{Citadel79.\allowbreak{}ParabolicCharacterR1} \\
+\addlinespace[2pt]
+\end{longtable}
+\endgroup
+
+\clearpage
+\begin{thebibliography}{10}
+\bibitem{Girstmair} K. Girstmair, \emph{On the values of Dedekind sums}, Journal of Number Theory \textbf{178} (2017), 11--18. \href{https://doi.org/10.1016/j.jnt.2017.02.013}{doi:10.1016/j.jnt.2017.02.013}.
+\bibitem{Kural} M. Kural, \emph{Dedekind sums with even denominators}, Journal of Number Theory \textbf{197} (2019), 106--120. \href{https://doi.org/10.1016/j.jnt.2018.08.003}{doi:10.1016/j.jnt.2018.08.003}; arXiv:1801.00517.
+\bibitem{Tsukerman} E. Tsukerman, \emph{Equality of Dedekind sums modulo $8\ZZ$}, Acta Arithmetica \textbf{170} (2015), 67--72. \href{https://doi.org/10.4064/aa170-1-5}{doi:10.4064/aa170-1-5}.
+\bibitem{KirbyMelvin} R. Kirby and P. Melvin, \emph{Dedekind sums, $\mu$-invariants and the signature cocycle}, Mathematische Annalen \textbf{299} (1994), 231--267.
+\bibitem{Savitt} D. Savitt, \emph{An elementary proof of Newman's eta-quotient theorem} (2025), Theorem 1.1, arXiv:2507.16225.
+\bibitem{Curco} M. Curc\'o-Iranzo, \emph{Rational torsion of generalised modular Jacobians of odd level}, Research in the Mathematical Sciences \textbf{12} (2025), article 11, Proposition 3.9. \href{https://doi.org/10.1007/s40687-024-00493-4}{doi:10.1007/s40687-024-00493-4}.
+\bibitem{Streng} M. Streng, \emph{Generators of the group of modular units for $\Gamma_1(N)$ over the rationals}, Annales Henri Lebesgue \textbf{6} (2023), 95--116, Proposition 4.6 and Corollary 4.5. \href{https://doi.org/10.5802/ahl.160}{doi:10.5802/ahl.160}.
+\bibitem{Atiyah} M. F. Atiyah, \emph{The logarithm of the Dedekind $\eta$-function}, Mathematische Annalen \textbf{278} (1987), 335--380.
+\bibitem{DLMF} NIST Digital Library of Mathematical Functions, \emph{Modular Transformations of the Dedekind Eta Function}, DLMF \S23.18.
+\bibitem{Laegeler} A. L\"ageler, \emph{The values of Dedekind sums: a proof of Girstmair's conjecture}, arXiv:2612.03767 [math.NT], 2 December 2026. \url{https://arxiv.org/abs/2612.03767}.
+\end{thebibliography}
+\end{document}

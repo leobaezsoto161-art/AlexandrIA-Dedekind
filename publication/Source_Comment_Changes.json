@@ -1,0 +1,98 @@
+[
+  {
+    "file": "Concordance91C/Core.lean",
+    "changed_comment_lines": 2,
+    "original_sha256": "65455ba53eead8aa2e2019426e1be03c28760c2d96814db7b0ac734584a053b2",
+    "release_sha256": "636fccfd15480acfff1efcc0caaba10f50a2431987bdf20ac189581a0467daa8"
+  },
+  {
+    "file": "Concordance91C/EulerFourier19.lean",
+    "changed_comment_lines": 2,
+    "original_sha256": "b7af7f7c9f99343068cf754e6f22139ef82ce6b25647de1af86285ed22cfdfc1",
+    "release_sha256": "1302c478c559ab680c5c0f41924af4e911e4843d77117dd5280a5b951f90aeb8"
+  },
+  {
+    "file": "Concordance91C/GaussPow.lean",
+    "changed_comment_lines": 2,
+    "original_sha256": "73b6bf49288e3d200565b82f464c789f5c4ff07849888618f84195371260abf5",
+    "release_sha256": "c927f17edb05e1c350cfc898eef0e00e8e9bfc7432470b36960a1e50fa15f076"
+  },
+  {
+    "file": "Concordance91C/GenEtaBridge.lean",
+    "changed_comment_lines": 3,
+    "original_sha256": "c1025ac27280be7e4617bd91ca4d20f01e6a0a6d899b6cc7e5ce1b8e6913ac9c",
+    "release_sha256": "211663f8de06fb60e8dc426893e066c0279d2e9dbbeacab8815d52d467c40491"
+  },
+  {
+    "file": "Concordance91C/NecessityI.lean",
+    "changed_comment_lines": 2,
+    "original_sha256": "20c691e976b2b75674caeec3e854dde54c91093725579d16436409d1b6977cf6",
+    "release_sha256": "bb6310db2f912d54afe30a80ba08ef665896bf9745672c0b46dec29894b8ff8a"
+  },
+  {
+    "file": "Concordance91C/NecessityLinear.lean",
+    "changed_comment_lines": 2,
+    "original_sha256": "172854f26f2f4ae105f95306000af48e25b9ed562f15e4cf04ea2dc855a55419",
+    "release_sha256": "6c81f0c3438a83ecd2c09086bf259c1c9e00dc238bc2d69295b785f8d169e8b3"
+  },
+  {
+    "file": "Concordance91C/Statement19.lean",
+    "changed_comment_lines": 3,
+    "original_sha256": "c95dafb122a1e4f635cee8fe5b0d0845a701781e8809d39195e141efa186848b",
+    "release_sha256": "a6549c5528c0d6d2c3bcac4eb490c205d80fbd44a336c864cd7909697532c7ea"
+  },
+  {
+    "file": "Concordance91C/Theorem54.lean",
+    "changed_comment_lines": 3,
+    "original_sha256": "f6a6c38b50727bc4d35f42b6f2f89a1056e7854444a9bdac4b6569b65a941b6d",
+    "release_sha256": "860f357a87dd09d2e675832edd7fd7049be86f26b92ae0ba7ac9abc44365fc99"
+  },
+  {
+    "file": "Concordance91C/Theorem54Final.lean",
+    "changed_comment_lines": 5,
+    "original_sha256": "2b6e98cf739789e70f216e1bfc6bd00b08236bd79c4cd62659ee07706546c6b1",
+    "release_sha256": "707aa5379fe6c3c00412b5f693515ec3dec0f0a467466825d3aa6a012ce3b177"
+  },
+  {
+    "file": "Dedekind/EtaTranslation48.lean",
+    "changed_comment_lines": 3,
+    "original_sha256": "18c4f503b71a8674b39ab47527f93979a0ec69f0e97b032af46c5ffa715b6945",
+    "release_sha256": "24d942db8c7d4474db844177673829ccadb23d23fd9816b04682c4b31eccc05f"
+  },
+  {
+    "file": "Dedekind/PaperI_Consolidation58Lemma511.lean",
+    "changed_comment_lines": 1,
+    "original_sha256": "039a7e90bb09970f3f63d9f598c81e176cd19f56899dc18ee8c9145a2f4ed14d",
+    "release_sha256": "7dd08a3de20630430cea42403aad59aea7c43c65ac4f0516aa3e253b9c648bb6"
+  },
+  {
+    "file": "Dedekind/PaperI_Consolidation58Lemma512.lean",
+    "changed_comment_lines": 1,
+    "original_sha256": "584cdc31ece342a58d238fde52c29faedcd552828443d85ad9d8984ae481f2cf",
+    "release_sha256": "2be97a4242cccf3778249daab4dcd73a9830419c8061174e3fa925679a9c3988"
+  },
+  {
+    "file": "Dedekind/PaperI_Consolidation58Lemma52.lean",
+    "changed_comment_lines": 1,
+    "original_sha256": "9cdbad7132c00f8a595392d968b15108f9b86c0b9103e0c11e6f47c2b38aa37a",
+    "release_sha256": "a5c8240c836025cd0594989ed16a6cc191cf2e2263e96c004296fdbcaafe7dd1"
+  },
+  {
+    "file": "Dedekind/PaperI_Consolidation58Lemma55.lean",
+    "changed_comment_lines": 1,
+    "original_sha256": "aa2b5d2408aa5cfc3efa7ce14730386b07a7d25fa4f420e3c4d81fb921cda7c5",
+    "release_sha256": "008f99ebe18a317d4d568524d40bf450653e3d48b5d4f4a9409ac9ee34f05a9d"
+  },
+  {
+    "file": "Dedekind/PaperI_Consolidation58Shared.lean",
+    "changed_comment_lines": 1,
+    "original_sha256": "20478cdfc049f340cb9716b6452746713810158cb43832fffe96ce5aeb5cb38b",
+    "release_sha256": "e0cc9520e869b8a722020e67389ed6420f96033f8d38e19807e6412ab568c502"
+  },
+  {
+    "file": "Dedekind/PaperI_ExactLogEta56.lean",
+    "changed_comment_lines": 1,
+    "original_sha256": "8f57393d8b51ad1ffff41868b1a10e65916e44fd81a65657cbc494702f0c8e36",
+    "release_sha256": "466eafe283bb0414b15467788dddbfb89c2d74a2df9e59f4caa97ddd22479a54"
+  }
+]
